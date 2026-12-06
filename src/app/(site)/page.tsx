@@ -56,14 +56,7 @@ export const metadata: Metadata = {
   },
 };
 
-const ECO_ICONS = [
-  Building2,
-  Webhook,
-  Palette,
-  Coins,
-  ShieldCheck,
-  Briefcase,
-];
+const ECO_ICONS = [Building2, Webhook, Palette, Coins, ShieldCheck, Briefcase];
 
 const ECO_IMAGES = [
   { src: "/design/paystracks/product-accounts-800.webp" },
@@ -90,7 +83,7 @@ export default function HomePage() {
         <section className="hp-hero">
           <div className="hp-container">
             <div className="hp-hero-grid">
-              <div>
+              <div className="hp-hero-copy">
                 <p className="hp-eyebrow">
                   <span className="hp-dot" aria-hidden="true"></span>
                   PAYMENT INFRASTRUCTURE
@@ -101,8 +94,8 @@ export default function HomePage() {
                   <span>Your infrastructure.</span>
                 </h1>
                 <p className="hp-lead">
-                  Connect payment providers, shape your checkout and manage your
-                  payments in one place.
+                  Connect payment providers, shape your checkout and manage your payments in one
+                  place.
                 </p>
                 <div className="hp-cta-row">
                   <ApplyMerchantButton className="hp-btn hp-btn-primary" label="Get started" />
@@ -137,10 +130,7 @@ export default function HomePage() {
                       <small>Your brand. Your experience.</small>
                     </div>
                   </a>
-                  <a
-                    className="hp-hero-pill"
-                    href="/infrastructure/dedicated-processing/"
-                  >
+                  <a className="hp-hero-pill" href="/infrastructure/dedicated-processing/">
                     <div className="hp-hero-pill-icon" aria-hidden="true">
                       <Server size={18} strokeWidth={1.75} />
                     </div>
@@ -154,18 +144,10 @@ export default function HomePage() {
             </div>
 
             <div className="hp-trusted">
-              <span className="hp-trusted-label">
-                PAYMENT OPTIONS FOR YOUR CUSTOMERS
-              </span>
+              <span className="hp-trusted-label">PAYMENT OPTIONS FOR YOUR CUSTOMERS</span>
               <div className="hp-logos">
                 {PAYMENT_LOGOS.map((l) => (
-                  <img
-                    key={l.alt}
-                    src={l.src}
-                    alt={l.alt}
-                    width={l.width}
-                    height={l.height}
-                  />
+                  <img key={l.alt} src={l.src} alt={l.alt} width={l.width} height={l.height} />
                 ))}
                 <span className="hp-word-badge">SEPA</span>
                 <span className="hp-word-badge">blik</span>
@@ -185,13 +167,10 @@ export default function HomePage() {
                 for your payments.
               </h2>
               <p>
-                Bring your markets, payment methods and processing requirements
-                into one considered infrastructure setup.
+                Bring your markets, payment methods and processing requirements into one considered
+                infrastructure setup.
               </p>
-              <a
-                className="hp-btn hp-btn-primary"
-                href="/infrastructure/dedicated-processing/"
-              >
+              <a className="hp-btn hp-btn-primary" href="/infrastructure/dedicated-processing/">
                 <span>Explore dedicated processing</span>
                 <ArrowRight size={16} aria-hidden="true" />
               </a>
@@ -274,16 +253,15 @@ export default function HomePage() {
           <div className="hp-container hp-two-col">
             <div>
               <p className="hp-eyebrow">
-                CRYPTO CARD ISSUING{" "}
-                <span className="hp-issuing-soon">SOON</span>
+                CRYPTO CARD ISSUING <span className="hp-issuing-soon">SOON</span>
               </p>
               <h2>
                 Your crypto.
                 <br />A new way to pay.
               </h2>
               <p className="hp-lead-inv">
-                Meet the next chapter of {BRAND.name}: crypto-funded payment cards,
-                designed to connect your digital assets with everyday spending.
+                Meet the next chapter of {BRAND.name}: crypto-funded payment cards, designed to
+                connect your digital assets with everyday spending.
               </p>
               <div className="hp-benefit-pills">
                 <span>No KYC</span>
@@ -295,8 +273,7 @@ export default function HomePage() {
                 <ArrowRight size={16} aria-hidden="true" />
               </a>
               <p className="hp-note-inv">
-                Coming soon. Availability and programme terms will be confirmed
-                at launch.
+                Coming soon. Availability and programme terms will be confirmed at launch.
               </p>
             </div>
             <figure className="hp-figure-dark">
@@ -326,9 +303,8 @@ export default function HomePage() {
                 Your identity.
               </h2>
               <p>
-                Give your customers a consistent experience, from your storefront
-                to the final payment step. Explore branding, layouts and payment
-                options.
+                Give your customers a consistent experience, from your storefront to the final
+                payment step. Explore branding, layouts and payment options.
               </p>
               <a className="hp-btn hp-btn-white" href="/features/checkout/">
                 <span>Explore Checkout Studio</span>
@@ -370,16 +346,14 @@ export default function HomePage() {
                   Business, wherever you are.
                 </h2>
                 <p>
-                  Explore phone-based contactless payments for your counter,
-                  appointments and on-the-go sales.
+                  Explore phone-based contactless payments for your counter, appointments and
+                  on-the-go sales.
                 </p>
                 <a className="hp-btn hp-btn-white" href="/solutions/tap-to-pay/">
                   <span>Explore Tap to Pay</span>
                   <ArrowRight size={16} aria-hidden="true" />
                 </a>
-                <small>
-                  Device and market compatibility confirmed with our team.
-                </small>
+                <small>Device and market compatibility confirmed with our team.</small>
               </div>
             </div>
           </div>
@@ -404,11 +378,7 @@ export default function HomePage() {
               {INDUSTRIES.map((sector, idx) => {
                 const Icon = INDUSTRY_ICONS[idx] || Building2;
                 return (
-                  <a
-                    className="hp-sector-item"
-                    href={sector.href}
-                    key={sector.title}
-                  >
+                  <a className="hp-sector-item" href={sector.href} key={sector.title}>
                     <div className="hp-sector-icon" aria-hidden="true">
                       <Icon size={20} strokeWidth={1.75} />
                     </div>
@@ -434,9 +404,8 @@ export default function HomePage() {
                 Global ambition.
               </h2>
               <p className="hp-lead" style={{ marginTop: 14, marginBottom: 22 }}>
-                Plan your payment experience around the customers you serve.
-                Confirm supported currencies, methods and settlement options for
-                your account.
+                Plan your payment experience around the customers you serve. Confirm supported
+                currencies, methods and settlement options for your account.
               </p>
               <a className="hp-text-link" href="/payment-methods/">
                 Explore payment methods →
@@ -464,14 +433,7 @@ export default function HomePage() {
               </div>
               <div className="hp-crypto-row">
                 {CRYPTO_LOGOS.map((c) => (
-                  <img
-                    key={c.alt}
-                    src={c.src}
-                    alt={c.alt}
-                    width={28}
-                    height={28}
-                    loading="lazy"
-                  />
+                  <img key={c.alt} src={c.src} alt={c.alt} width={28} height={28} loading="lazy" />
                 ))}
                 <span>Bank transfers &amp; local methods</span>
               </div>
