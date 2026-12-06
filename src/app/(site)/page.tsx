@@ -60,9 +60,9 @@ const ECO_ICONS = [Building2, Webhook, Palette, Coins, ShieldCheck, Briefcase];
 
 const ECO_IMAGES = [
   { src: "/design/paystracks/product-accounts-800.webp" },
-  { src: "/design/paystracks/hero-dashboard-800.webp" },
-  { src: "/design/paystracks/checkout-studio-800.webp" },
-  { src: "/design/paystracks/product-crypto-800.webp" },
+  { src: "/design/paystracks/hero-commerce-clear.png" },
+  { src: "/design/paystracks/checkout-studio-clear.png" },
+  { src: "/design/paystracks/crypto-card-clear.png" },
   { src: "/design/paystracks/product-kyc-800.webp" },
   { src: "/design/paystracks/product-company-800.webp" },
 ];
@@ -111,12 +111,10 @@ export default function HomePage() {
 
               <div className="hp-hero-visual">
                 <img
-                  src="/design/paystracks/hero-dashboard-800.webp"
-                  srcSet="/design/paystracks/hero-dashboard-480.webp 480w, /design/paystracks/hero-dashboard-800.webp 800w"
-                  sizes="(max-width: 768px) 100vw, 600px"
-                  width={800}
-                  height={500}
-                  alt={`Illustrative ${BRAND.name} dashboard with checkout card and dedicated routing`}
+                  src="/design/paystracks/hero-commerce-clear.png"
+                  width={1536}
+                  height={1024}
+                  alt={`Illustration showing a ${BRAND.name} checkout connected to payment routing`}
                   fetchPriority="high"
                   decoding="sync"
                 />
@@ -185,11 +183,9 @@ export default function HomePage() {
             </div>
             <div className="hp-frame-dark">
               <img
-                src="/design/paystracks/dedicated-processing-800.webp"
-                srcSet="/design/paystracks/dedicated-processing-480.webp 480w, /design/paystracks/dedicated-processing-800.webp 800w"
-                sizes="(max-width: 768px) 100vw, 560px"
-                width={800}
-                height={500}
+                src="/design/paystracks/dedicated-processing-clear.png"
+                width={1536}
+                height={1024}
                 loading="lazy"
                 decoding="async"
                 alt="Illustration: checkout channels connect through a processing layer to dedicated server clusters"
@@ -278,11 +274,9 @@ export default function HomePage() {
             </div>
             <figure className="hp-figure-dark">
               <img
-                src="/design/paystracks/crypto-card-800.webp"
-                srcSet="/design/paystracks/crypto-card-480.webp 480w, /design/paystracks/crypto-card-800.webp 800w"
-                sizes="(max-width: 768px) 100vw, 560px"
-                width={800}
-                height={500}
+                src="/design/paystracks/crypto-card-clear.png"
+                width={1536}
+                height={1024}
                 loading="lazy"
                 decoding="async"
                 alt={`Concept ${BRAND.name} crypto payment card connected to a digital wallet with Bitcoin and Ethereum`}
@@ -312,11 +306,9 @@ export default function HomePage() {
               </a>
             </div>
             <img
-              src="/design/paystracks/checkout-studio-800.webp"
-              srcSet="/design/paystracks/checkout-studio-480.webp 480w, /design/paystracks/checkout-studio-800.webp 800w"
-              sizes="(max-width: 768px) 100vw, 560px"
-              width={800}
-              height={500}
+              src="/design/paystracks/checkout-studio-clear.png"
+              width={1536}
+              height={1024}
               loading="lazy"
               decoding="async"
               alt="Illustrative checkout theme editor and branded mobile checkout"
@@ -329,11 +321,9 @@ export default function HomePage() {
           <div className="hp-container">
             <div className="hp-tap-card">
               <img
-                src="/design/paystracks/tap-to-pay-800.webp"
-                srcSet="/design/paystracks/tap-to-pay-480.webp 480w, /design/paystracks/tap-to-pay-800.webp 800w"
-                sizes="(max-width: 768px) 100vw, 600px"
-                width={800}
-                height={500}
+                src="/design/paystracks/tap-to-pay-clear.png"
+                width={1536}
+                height={1024}
                 loading="lazy"
                 decoding="async"
                 alt="A customer presenting a contactless card to a smartphone at a retail counter"
