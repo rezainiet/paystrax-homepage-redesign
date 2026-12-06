@@ -109,15 +109,12 @@ export function MerchantDashboardView() {
 
     setCreating(true);
     try {
-      const res = await fetch(
-        `${AUTH_CONFIG.apiBaseUrl}${AUTH_CONFIG.routes.generateApiKey}`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          credentials: "include",
-          body: JSON.stringify({ label: keyLabel.trim() }),
-        }
-      );
+      const res = await fetch(`${AUTH_CONFIG.apiBaseUrl}${AUTH_CONFIG.routes.generateApiKey}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ label: keyLabel.trim() }),
+      });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         setActionError(
@@ -190,11 +187,11 @@ export function MerchantDashboardView() {
 
       <main className="pa-dash-main">
         {!backendReady && (
-          <div role="status" className="pa-banner pa-banner-info" style={{ marginTop: 0 }}>
+          <div role="status" className="pa-banner pa-banner-info pa-preview-banner">
             <strong>Static UI preview (separate from live dashboard):</strong> Backend
             authentication is not connected in this static view (
-            <code>NEXT_PUBLIC_PAYSTRAX_API_URL</code> is unset). The real authenticated
-            merchant dashboard lives at{" "}
+            <code>NEXT_PUBLIC_PAYSTRAX_API_URL</code> is unset). The real authenticated merchant
+            dashboard lives at{" "}
             <a href="/dashboard" className="pa-inline-link">
               /dashboard
             </a>{" "}
@@ -218,16 +215,16 @@ export function MerchantDashboardView() {
                 : "Account overview, settlement status, and admin-governed API credentials."}
             </p>
           </div>
-          <div className="pa-status-pill">
+          <div className={`pa-status-pill${canCreate ? " is-granted" : " is-restricted"}`}>
             {canCreate ? (
               <>
-                <ShieldCheck size={15} color="#059669" aria-hidden="true" />
-                <span>API Key Creation: Granted</span>
+                <ShieldCheck size={15} aria-hidden="true" />
+                <span>API key creation granted</span>
               </>
             ) : (
               <>
-                <Lock size={15} color="#d97706" aria-hidden="true" />
-                <span>API Key Creation: Admin Approval Required</span>
+                <Lock size={15} aria-hidden="true" />
+                <span>Admin approval required</span>
               </>
             )}
           </div>
@@ -236,7 +233,7 @@ export function MerchantDashboardView() {
         <div className="pa-grid-3">
           <div className="pa-stat-card">
             <div className="pa-stat-label">
-              <Building2 size={15} color="#075bfa" aria-hidden="true" />
+              <Building2 size={15} aria-hidden="true" />
               <span>Merchant Account</span>
             </div>
             <p className="pa-stat-value">{session ? "Authenticated" : "Preview (Unconnected)"}</p>
@@ -245,7 +242,7 @@ export function MerchantDashboardView() {
 
           <div className="pa-stat-card">
             <div className="pa-stat-label">
-              <Activity size={15} color="#075bfa" aria-hidden="true" />
+              <Activity size={15} aria-hidden="true" />
               <span>Checkout &amp; Routing</span>
             </div>
             <p className="pa-stat-value">Ready for review</p>
@@ -254,7 +251,7 @@ export function MerchantDashboardView() {
 
           <div className="pa-stat-card">
             <div className="pa-stat-label">
-              <KeyRound size={15} color="#075bfa" aria-hidden="true" />
+              <KeyRound size={15} aria-hidden="true" />
               <span>API Key Permission</span>
             </div>
             <p className="pa-stat-value">{canCreate ? "Enabled" : "Denied by default"}</p>
@@ -281,9 +278,8 @@ export function MerchantDashboardView() {
                 <strong>API key creation is restricted</strong>
                 <div style={{ marginTop: 4 }}>
                   New and existing merchant accounts cannot create API keys by default. An
-                  authorized {BRAND.name} administrator must explicitly grant API key
-                  creation permission to your account. The rest of your dashboard remains
-                  usable.
+                  authorized {BRAND.name} administrator must explicitly grant API key creation
+                  permission to your account. The rest of your dashboard remains usable.
                 </div>
               </div>
             </div>
@@ -303,8 +299,8 @@ export function MerchantDashboardView() {
           )}
 
           <form onSubmit={handleCreateKey} className="pa-key-form">
-            <label htmlFor="api-key-label" style={{ position: "absolute", left: "-9999px" }}>
-              API key label
+            <label htmlFor="api-key-label" className="pa-label">
+              Key name
             </label>
             <input
               id="api-key-label"
@@ -329,24 +325,12 @@ export function MerchantDashboardView() {
             ) : (
               <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
                 {keys.map((k) => (
-                  <li
-                    key={k.id}
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                      paddingBlock: 10,
-                      borderBottom: "1px solid #e2e8f0",
-                      fontSize: 13.5,
-                    }}
-                  >
-                    <div>
-                      <strong>{k.label}</strong>{" "}
-                      <code style={{ color: "#64748b" }}>••••{k.suffix}</code>
+                  <li key={k.id} className="pa-key-row">
+                    <div className="pa-key-identity">
+                      <strong>{k.label}</strong>
+                      <code>••••{k.suffix}</code>
                     </div>
-                    <span style={{ fontSize: 11.5, fontWeight: 600, color: "#059669" }}>
-                      Active
-                    </span>
+                    <span className="pa-key-state">Active</span>
                   </li>
                 ))}
               </ul>
