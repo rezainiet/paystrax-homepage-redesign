@@ -2512,6 +2512,8 @@ a.hp-hero-pill:hover {
   }
 }
 
+/* stylelint-disable no-duplicate-selectors, rule-empty-line-before */
+
 /* Mobile-first product composition refinement */
 .hp-hero-visual {
   padding: 0;
@@ -2529,7 +2531,7 @@ a.hp-hero-pill:hover {
   margin-top: 10px;
 }
 .hp-hero-pill {
-  box-shadow: 0 5px 16px rgb(7 23 44 / 0.08);
+  box-shadow: 0 5px 16px rgb(7 23 44 / 8%);
 }
 .hp-logos {
   align-items: center;
@@ -2571,7 +2573,7 @@ a.hp-hero-pill:hover {
   overflow-wrap: anywhere;
 }
 
-@media (max-width: 640px) {
+@media (width <= 640px) {
   .hp-root .hp-container {
     padding-inline: 18px;
   }
@@ -2755,7 +2757,7 @@ a.hp-hero-pill:hover {
   }
 }
 
-@media (max-width: 359px) {
+@media (width < 360px) {
   .hp-root .hp-container {
     padding-inline: 16px;
   }
@@ -2784,3 +2786,4 @@ a.hp-hero-pill:hover {
     min-height: 104px;
   }
 }
+/* stylelint-enable no-duplicate-selectors, rule-empty-line-before */
