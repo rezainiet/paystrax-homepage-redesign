@@ -161,6 +161,9 @@ export function PaystraxAuthView({ initialMode = "login" }: { initialMode?: Auth
             </button>
           </div>
 
+          <p className="pa-auth-kicker">
+            MERCHANT PORTAL <span aria-hidden="true">/</span> SECURE ACCESS
+          </p>
           <h1 className="pa-title">
             {mode === "login" ? `Sign in to ${BRAND.name}` : `Create a ${BRAND.name} account`}
           </h1>
@@ -172,9 +175,8 @@ export function PaystraxAuthView({ initialMode = "login" }: { initialMode?: Auth
 
           {!backendReady && (
             <div role="status" className="pa-banner pa-banner-info">
-              <strong>Backend pending:</strong> Configure{" "}
-              <code>NEXT_PUBLIC_PAYSTRAX_API_URL</code> to enable live sign-in and dashboard
-              redirect.
+              <strong>Backend pending:</strong> Configure <code>NEXT_PUBLIC_PAYSTRAX_API_URL</code>{" "}
+              to enable live sign-in and dashboard redirect.
             </div>
           )}
 
@@ -277,11 +279,7 @@ export function PaystraxAuthView({ initialMode = "login" }: { initialMode?: Auth
 
             <button type="submit" disabled={loading} className="pa-btn-primary">
               <span>
-                {loading
-                  ? "Submitting..."
-                  : mode === "login"
-                  ? "Sign in"
-                  : "Create account"}
+                {loading ? "Submitting..." : mode === "login" ? "Sign in" : "Create account"}
               </span>
               <ArrowRight size={16} aria-hidden="true" />
             </button>
@@ -290,7 +288,9 @@ export function PaystraxAuthView({ initialMode = "login" }: { initialMode?: Auth
 
         <p className="pa-security-note">
           <ShieldCheck size={14} color="#059669" aria-hidden="true" />
-          <span>Encrypted session · Merchant access &amp; API permissions enforced server-side</span>
+          <span>
+            Encrypted session · Merchant access &amp; API permissions enforced server-side
+          </span>
         </p>
       </div>
 
