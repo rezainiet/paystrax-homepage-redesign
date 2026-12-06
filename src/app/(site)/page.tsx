@@ -143,12 +143,22 @@ export default function HomePage() {
 
             <div className="hp-trusted">
               <span className="hp-trusted-label">PAYMENT OPTIONS FOR YOUR CUSTOMERS</span>
-              <div className="hp-logos">
-                {PAYMENT_LOGOS.map((l) => (
-                  <img key={l.alt} src={l.src} alt={l.alt} width={l.width} height={l.height} />
-                ))}
-                <span className="hp-word-badge">SEPA</span>
-                <span className="hp-word-badge">blik</span>
+              <div className="hp-logos hp-logos-marquee">
+                <div className="hp-logos-track">
+                  {['original', 'duplicate'].map((copy) => (
+                    <div
+                      key={copy}
+                      className="hp-logos-group"
+                      aria-hidden={copy === 'duplicate' || undefined}
+                    >
+                      {PAYMENT_LOGOS.map((l) => (
+                        <img key={l.alt} src={l.src} alt={l.alt} width={l.width} height={l.height} />
+                      ))}
+                      <span className="hp-word-badge">SEPA</span>
+                      <span className="hp-word-badge">blik</span>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>

@@ -543,6 +543,52 @@ a.hp-hero-pill:hover {
 .hp-logos img[alt="Google Pay"] {
   height: 30px;
 }
+.hp-logos.hp-logos-marquee {
+  --hp-logo-gap: 20px;
+  display: block;
+  width: 100%;
+  gap: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+@media (max-width: 640px) {
+  .hp-logos.hp-logos-marquee {
+    --hp-logo-gap: 12px;
+  }
+}
+.hp-logos-track {
+  display: flex;
+  width: max-content;
+  animation: hp-logos-scroll 28s linear infinite;
+  will-change: transform;
+}
+.hp-logos-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--hp-logo-gap);
+  padding-right: var(--hp-logo-gap);
+}
+@keyframes hp-logos-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hp-logos-track {
+    animation: none;
+  }
+  .hp-logos.hp-logos-marquee {
+    overflow-x: auto;
+  }
+  .hp-logos-group[aria-hidden='true'] {
+    display: none;
+  }
+}
 .hp-word-badge {
   display: inline-flex;
   align-items: center;
