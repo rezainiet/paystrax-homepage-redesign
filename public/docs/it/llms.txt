@@ -1,0 +1,22 @@
+# CircusPay — Italiano
+
+Questa documentazione è pubblica. Solo le chiamate API e la gestione dell’account richiedono autenticazione.
+
+- [Documentazione](https://circus-pay.com/docs/it/markdown/introduction.md)
+- [Il tuo primo pagamento](https://circus-pay.com/docs/it/markdown/quickstart.md)
+- [Autenticazione](https://circus-pay.com/docs/it/markdown/authentication.md)
+- [Creare un checkout](https://circus-pay.com/docs/it/markdown/create-payment.md)
+- [Metodi di pagamento](https://circus-pay.com/docs/it/markdown/payment-methods.md)
+- [Checkout Studio e temi](https://circus-pay.com/docs/it/markdown/themes.md)
+- [Transazioni e stati](https://circus-pay.com/docs/it/markdown/transactions.md)
+- [Link di pagamento](https://circus-pay.com/docs/it/markdown/payment-links.md)
+- [Webhooks](https://circus-pay.com/docs/it/markdown/webhooks.md)
+- [Modalità test](https://circus-pay.com/docs/it/markdown/testing.md)
+- [Errori e risoluzione dei problemi](https://circus-pay.com/docs/it/markdown/errors.md)
+- [Integrazioni](https://circus-pay.com/docs/it/markdown/integrations.md)
+- [Skill e strumenti IA](https://circus-pay.com/docs/it/markdown/ai-tools.md)
+
+## Skills
+- [SKILL.md](https://circus-pay.com/docs/it/skills/circuspay-integration/SKILL.md)
+- [ZIP](https://circus-pay.com/docs/it/circuspay-integration.zip)
+- [llms-full.txt](https://circus-pay.com/docs/it/llms-full.txt)

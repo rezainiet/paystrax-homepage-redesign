@@ -1,0 +1,69 @@
+/* Authentication: same white / cobalt identity as the client workspace. */
+body:has([style*="/auth-art/"]){--page:#fff;--card:#fff;--card-2:#fff;--surface:#f5f7fb;--hairline:#e2e8f2;--hairline-strong:#c9d5e6;--ink:#16243b;--ink-2:#53647b;--muted:#68788e;--cyan:#2855ed;--primary:#2855ed;--blue:#2855ed;--purple:#2855ed;--error:#c4384b;--success:#087f60;--grad-primary:linear-gradient(110deg,#2855ed,#3867f3);background:#fff;color:#16243b;color-scheme:light}
+body:has([style*="/auth-art/"])>div.relative{justify-content:flex-end;padding:72px max(5vw,32px);min-height:100svh;background:#fff;overflow:visible}
+body:has([style*="/auth-art/"]) [style*="/auth-art/"]{background-image:url('/app/client-design/auth/login-hd.webp')!important;background-color:#f1f5fc;background-size:contain;background-repeat:no-repeat;background-position:center;inset:28px auto 28px 28px;width:calc(53% - 28px);border:1px solid #e5ebf5;border-radius:28px;overflow:hidden}
+body:has([style*="/auth-art/"]) [style*="/auth-art/"]+div[aria-hidden]{background:none!important}
+body:has([style*="/auth-art/"]) .animate-fade-up{max-width:420px;width:40%;margin:0}
+body:has([style*="/auth-art/"]) .card-surface{background:#fff;border:0;border-radius:22px;box-shadow:none;padding:20px 0;backdrop-filter:none}
+body:has([style*="/auth-art/"]) .card-surface>div:first-child{grid-template-columns:42px 1fr;border-bottom:0;padding-bottom:20px;margin-bottom:8px;gap:0 12px}
+body:has([style*="/auth-art/"]) img[src$="circuspay-icon.png"]{content:url('/app/client-design/brand.png');width:42px;height:42px;border-radius:11px;box-shadow:none}
+body:has([style*="/auth-art/"]) h1{font-size:21px;letter-spacing:-.6px;text-transform:uppercase;color:#14243b;font-weight:750}
+body:has([style*="/auth-art/"]) h2{font-size:27px;line-height:1.2;font-weight:650;letter-spacing:-.8px;margin-top:28px}
+body:has([style*="/auth-art/"]) .card-surface>h2+p{font-size:14px;line-height:1.7;margin:10px 0 20px}
+body:has([style*="/auth-art/"]) [class*="bg-[#071321]"]{background:#f6f8fc;border-color:#e3e9f2}
+body:has([style*="/auth-art/"]) .card-surface>div:has(>button[aria-pressed]){padding:4px;border:1px solid #e3e9f2;background:#f6f8fc;border-radius:12px;gap:4px}
+body:has([style*="/auth-art/"]) .card-surface>div>button[aria-pressed=true]{background:#fff!important;color:#2855ed!important;box-shadow:0 2px 6px #14243b0b;border:1px solid #e0e7f1}
+body:has([style*="/auth-art/"]) .card-surface>div>button[aria-pressed=false]{border:1px solid transparent;color:#60718a}
+body:has([style*="/auth-art/"]) :is(input,select){background-color:#fff!important;border:1px solid #d8e1ed;color:#16243b;height:48px;border-radius:10px;box-shadow:0 1px 2px #10214003;transition:border-color .16s,box-shadow .16s}
+body:has([style*="/auth-art/"]) input:focus{border-color:#2855ed;outline:none;box-shadow:0 0 0 3px #2855ed14}
+body:has([style*="/auth-art/"]) input::placeholder{color:#7a899e}
+body:has([style*="/auth-art/"]) label{font-size:13px;font-weight:500}
+body:has([style*="/auth-art/"]) form button[type=submit]{min-height:48px;background:#2855ed;color:#fff;box-shadow:0 5px 14px #2855ed1c;border-radius:10px;font-size:14px}
+body:has([style*="/auth-art/"]) form button[type=submit]:hover{background:#2049d7}
+body:has([style*="/auth-art/"]) .text-white{color:#16243b}
+body:has([style*="/auth-art/"]) .text-gradient{background:none;color:#2855ed;-webkit-text-fill-color:#2855ed}
+body:has([style*="/auth-art/"]) .absolute.right-4.top-4{right:max(5vw,32px);top:26px;gap:4px}
+body:has([style*="/auth-art/"]) .absolute.right-4.top-4 button{padding:7px 9px;font-size:11px;border:1px solid transparent;border-radius:8px;color:#60718a}
+body:has([style*="/auth-art/"]) .absolute.right-4.top-4 button[aria-pressed=true]{background:#edf2ff;color:#2855ed;border-color:#dbe5fd}
+body:has([style*="/auth-art/"]) .focus-ring:focus-visible{outline:2px solid #2855ed;outline-offset:3px;box-shadow:none}
+body:has([style*="/auth-art/"]) [class*="text-[#ff8"]{color:#b82840}
+body:has([style*="/auth-art/"]) .shadow-2xl{box-shadow:none}
+@media(min-width:1600px){body:has([style*="/auth-art/"])>div.relative{padding-right:10vw}}
+@media(max-width:900px){body:has([style*="/auth-art/"])>div.relative{padding:80px 24px 24px;justify-content:center;background:#f5f7fb}body:has([style*="/auth-art/"]) [style*="/auth-art/"]{inset:0;width:100%;height:100%;border:0;border-radius:0;background-position:center top;background-size:900px auto;opacity:.12}body:has([style*="/auth-art/"]) .animate-fade-up{width:100%;max-width:440px}body:has([style*="/auth-art/"]) .card-surface{padding:28px;border:1px solid #e2e9f3;box-shadow:0 12px 40px #14243b08}body:has([style*="/auth-art/"]) .absolute.right-4.top-4{right:16px;left:16px;justify-content:center;top:20px}}
+@media(max-width:380px){body:has([style*="/auth-art/"])>div.relative{padding-inline:12px}body:has([style*="/auth-art/"]) .card-surface{padding:22px}body:has([style*="/auth-art/"]) h2{font-size:24px}}
+@media(prefers-reduced-motion:reduce){body:has([style*="/auth-art/"]) *{animation:none!important;transition:none!important}}
+@media(min-width:901px){body:has([style*="/auth-art/"]) [style*="/auth-art/"]{background-size:cover}}
+@media(min-width:901px) and (max-height:820px){body:has([style*="/auth-art/"])>div.relative{padding-top:68px;padding-bottom:20px}body:has([style*="/auth-art/"]) .card-surface{padding:0}body:has([style*="/auth-art/"]) .card-surface>div:first-child{padding-bottom:10px;margin-bottom:4px}body:has([style*="/auth-art/"]) h2{margin-top:18px;font-size:25px}body:has([style*="/auth-art/"]) .card-surface>h2+p{margin:8px 0 14px}body:has([style*="/auth-art/"]) input{height:44px}body:has([style*="/auth-art/"]) .card-surface:has(ol)>div:first-child{padding-bottom:6px}body:has([style*="/auth-art/"]) .card-surface:has(ol) h2{margin-top:12px}}
+/* Editorial refinement v2: a quiet architectural illustration and a focused form. */
+body:has([style*="/auth-art/"]){--auth-headline:"Your payments.\A Your workspace.";--auth-caption:"CONNECT. COLLECT. GROW.";background:#f5f7fb}
+body:has(.absolute.right-4.top-4 button:nth-child(1)[aria-pressed=true]){--auth-headline:"Vos paiements.\A Votre espace.";--auth-caption:"CONNECT. COLLECT. GROW."}
+body:has(.absolute.right-4.top-4 button:nth-child(3)[aria-pressed=true]){--auth-headline:"Tus pagos.\A Tu espacio."}
+body:has(.absolute.right-4.top-4 button:nth-child(4)[aria-pressed=true]){--auth-headline:"Ihre Zahlungen.\A Ihr Arbeitsbereich."}
+body:has(.absolute.right-4.top-4 button:nth-child(5)[aria-pressed=true]){--auth-headline:"I tuoi pagamenti.\A Il tuo spazio."}
+body:has(.absolute.right-4.top-4 button:nth-child(6)[aria-pressed=true]){--auth-headline:"Os seus pagamentos.\A O seu espaço."}
+body:has([style*="/auth-art/"])>div.relative{background:#f5f7fb;padding-right:6vw;padding-top:76px;padding-bottom:36px;min-height:100svh}
+body:has([style*="/auth-art/"]) [style*="/auth-art/"]{inset:20px auto 20px 20px;width:calc(50% - 20px);border:0;border-radius:24px;background:#102140 url('/app/client-design/auth/login-online-v4.webp') center/cover no-repeat!important;box-shadow:inset 0 0 0 1px #ffffff0a}
+body:has([style*="/auth-art/"]) [style*="/auth-art/"]::before{content:var(--auth-caption);position:absolute;left:48px;top:42px;color:#c9d7f5;font-size:10px;font-weight:550;letter-spacing:.18em}
+body:has([style*="/auth-art/"]) [style*="/auth-art/"]::after{content:var(--auth-headline);white-space:pre-line;position:absolute;left:48px;right:30px;top:86px;color:#fff;font-size:clamp(30px,3.45vw,50px);font-weight:550;line-height:1.12;letter-spacing:-.045em;text-wrap:balance}
+body:has([style*="/auth-art/"]) .animate-fade-up{width:42%;max-width:460px}
+body:has([style*="/auth-art/"]) .card-surface{padding:34px;background:#fff;border:1px solid #e6ebf3;border-radius:22px;box-shadow:0 8px 38px #17243b04}
+body:has([style*="/auth-art/"]) .card-surface>div:first-child{grid-template-columns:34px 1fr;padding-bottom:24px;gap:0 10px;margin:0}
+body:has([style*="/auth-art/"]) img[src$="circuspay-icon.png"]{width:34px;height:34px;border-radius:9px}
+body:has([style*="/auth-art/"]) h1{font-size:18px;font-weight:750;letter-spacing:-.5px}
+body:has([style*="/auth-art/"]) .card-surface>div:first-child p{font-size:10px;margin-top:0;color:#8190a4}
+body:has([style*="/auth-art/"]) h2{font-size:26px;font-weight:600;letter-spacing:-.8px;margin-top:24px}
+body:has([style*="/auth-art/"]) .card-surface>h2+p{font-size:12px;line-height:1.7;color:#68788e;margin:8px 0 20px}
+body:has([style*="/auth-art/"]) .card-surface>div:has(>button[aria-pressed]){border:0;background:#f4f6fa;padding:4px;border-radius:10px}
+body:has([style*="/auth-art/"]) .card-surface>div>button[aria-pressed]{font-size:12px;padding-block:9px}
+body:has([style*="/auth-art/"]) .card-surface>div>button[aria-pressed=true]{border-color:#e4eaf3;border-radius:7px;box-shadow:0 2px 4px #14243b05}
+body:has([style*="/auth-art/"]) input{height:46px!important;border-color:#e0e6ef;background-color:#fbfcfe!important;border-radius:9px;font-size:13px;box-shadow:none}
+body:has([style*="/auth-art/"]) input:focus{background:#fff!important;box-shadow:0 0 0 3px #2855ed0f}
+body:has([style*="/auth-art/"]) form button[type=submit]{background:#2855ed;min-height:46px;font-size:13px;font-weight:600;border-radius:9px;box-shadow:0 4px 10px #2855ed14}
+body:has([style*="/auth-art/"]) form label{font-size:12px;color:#53647b}
+body:has([style*="/auth-art/"]) .absolute.right-4.top-4{top:23px;right:6vw}
+body:has([style*="/auth-art/"]) .absolute.right-4.top-4 button{font-size:10px;padding:6px 7px}
+body:has([style*="/auth-art/"]) .card-surface+div{margin-top:20px}
+@media(min-width:1500px){body:has([style*="/auth-art/"])>div.relative{padding-right:10vw}body:has([style*="/auth-art/"]) .absolute.right-4.top-4{right:10vw}}
+@media(min-width:901px) and (max-height:760px){body:has([style*="/auth-art/"])>div.relative{padding-top:64px;padding-bottom:20px}body:has([style*="/auth-art/"]) .card-surface{padding:26px 30px}body:has([style*="/auth-art/"]) .card-surface>div:first-child{padding-bottom:16px}body:has([style*="/auth-art/"]) h2{margin-top:18px}body:has([style*="/auth-art/"]) .card-surface>h2+p{margin-bottom:14px}body:has([style*="/auth-art/"]) .card-surface:has(ol) h2{margin-top:12px}}
+@media(max-width:900px){body:has([style*="/auth-art/"])>div.relative{padding:78px 22px 28px;justify-content:center;background:#f5f7fb}body:has([style*="/auth-art/"]) [style*="/auth-art/"]{inset:0;width:100%;height:220px;border-radius:0;opacity:1;background:linear-gradient(120deg,#132849,#2855ed)!important;mask-image:linear-gradient(#000,transparent)}body:has([style*="/auth-art/"]) [style*="/auth-art/"]::before,body:has([style*="/auth-art/"]) [style*="/auth-art/"]::after{display:none}body:has([style*="/auth-art/"]) .animate-fade-up{width:100%;max-width:440px}body:has([style*="/auth-art/"]) .card-surface{padding:28px;border:1px solid #e6ebf3;box-shadow:0 18px 50px #14243b0a;border-radius:20px}body:has([style*="/auth-art/"]) .absolute.right-4.top-4{right:12px;left:12px;top:20px}body:has([style*="/auth-art/"]) .absolute.right-4.top-4 button{color:#d9e3fa}body:has([style*="/auth-art/"]) .absolute.right-4.top-4 button[aria-pressed=true]{background:#ffffffed;color:#2855ed;border-color:transparent}}
+@media(max-width:380px){body:has([style*="/auth-art/"])>div.relative{padding-inline:14px}body:has([style*="/auth-art/"]) .card-surface{padding:24px}}

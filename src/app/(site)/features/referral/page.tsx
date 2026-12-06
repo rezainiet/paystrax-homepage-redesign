@@ -1,0 +1,13 @@
+import type { Metadata } from "next";
+import { SitePageShell } from "@/components/SitePageShell";
+
+export const metadata: Metadata = {
+  title: "Referral program | Paystrax",
+  description: "Explore card payments, crypto, bank transfers, payment links and payment tools for complex commerce.",
+};
+
+const MAIN_HTML = "<main id=\"main-content\"><section class=\"page-hero light-section\"><div class=\"container\"><nav class=\"breadcrumbs\" aria-label=\"Breadcrumb\"><a href=\"/\">Home</a><span>/</span><a href=\"/features/\">Business features</a><span>/</span><span>Referral program</span></nav><div class=\"page-heading-grid detail-heading\"><div><p class=\"eyebrow\">features</p><h1>Referral program</h1><p class=\"page-intro\">Explore the affiliate program and request the current terms before joining.</p><div class=\"button-row\"><a class=\"button primary\" href=\"https://circus-pay.com/app/login/\">Get Started <span>→</span></a><a class=\"button outline\" href=\"/contact/\">Contact Sales</a></div></div></div></div></section><section class=\"page-body\"><div class=\"container\"><div class=\"detail-grid\"><div class=\"glass detail-art\"><img src=\"/design/hd/product-referral.webp\" alt=\"\"><p>Designed around your payment workflow.</p></div><div><p class=\"eyebrow\">Explore the possibilities</p><h2>Referral program, connected.</h2><ul class=\"check-list\"><li>Discuss your audience and referred merchant profiles</li><li>Confirm qualification, attribution and reward terms</li><li>Receive the program conditions in writing</li></ul><p class=\"muted\">Availability, limits and settlement conditions are confirmed in your merchant agreement.</p><a class=\"button primary\" href=\"https://circus-pay.com/contact/?topic=expert\">Talk to an expert <span>↗</span></a></div></div><section class=\"commercial-detail\"><h2>Start with clear program terms.</h2><div class=\"network-grid\"><article class=\"glass\"><h3>Your network</h3><p>Tell us about the businesses you would like to introduce.</p></article><article class=\"glass\"><h3>Your agreement</h3><p>Confirm eligibility, attribution, rewards and payment conditions in writing.</p></article></div><a class=\"button primary\" href=\"/contact/\">Request affiliate program terms →</a></section></div></section><section class=\"closing\"><div class=\"container\"><div><p class=\"eyebrow\">YOUR NEXT CHAPTER</p><h2>Build on better<br><span>payment infrastructure.</span></h2></div><div class=\"button-row\"><a class=\"button primary\" href=\"/app/login/\">Get started <span>↗</span></a><a class=\"button outline\" href=\"/contact/\">Talk to our team <span>→</span></a></div></div></section></main>";
+
+export default function Page() {
+  return <SitePageShell mainHtml={MAIN_HTML} />;
+}

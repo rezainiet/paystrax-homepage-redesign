@@ -1,0 +1,8 @@
+.wl-status { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 7px 12px; border: 1px solid #b8c9eb; background: #eaf1ff; color: #1657b8; font-weight: 650; font-size: 13px; }
+.wl-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #0958f5; }
+.wl-note { color: #4b5c74; font-size: 13px; line-height: 1.6; margin-top: 17px; }
+.wl-features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; }
+.wl-features article { padding: 24px; border-radius: 20px; }
+.wl-features h3 { margin: 0 0 8px; font-size: 20px; }
+.wl-features p { margin: 0; }
+@media(max-width: 780px) { .wl-features { grid-template-columns: 1fr; } }

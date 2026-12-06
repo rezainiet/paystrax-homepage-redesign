@@ -1,0 +1,1399 @@
+# CircusPay API — Français
+
+# Documentation
+
+Créez un checkout, gardez votre identité et recevez la confirmation côté serveur. Les outils pour connecter votre activité à CircusPay.
+
+CIRCUSPAY DEVELOPERS
+
+# Les paiements.
+Simplement intégrés.
+
+Créez un checkout, gardez votre identité et recevez la confirmation côté serveur. Les outils pour connecter votre activité à CircusPay.
+
+[Démarrer l’intégration ↗](https://circus-pay.com/docs/quickstart/)[Référence API →](https://circus-pay.com/docs/create-payment/)
+
+01 · Créer→02 · Encaisser→03 · Confirmer
+
+[↗
+
+### Votre premier checkout
+
+Une requête serveur. Une URL de paiement prête à partager.
+
+**Guide de démarrage →**](https://circus-pay.com/docs/quickstart/)[⌁
+
+### Restez synchronisés
+
+Recevez les événements et vérifiez les signatures de vos webhooks.
+
+**Configurer les notifications →**](https://circus-pay.com/docs/webhooks/)[▤
+
+### Les bons moyens
+
+CB, méthodes locales et crypto : adaptez chaque checkout.
+
+**Explorer les moyens →**](https://circus-pay.com/docs/payment-methods/)[◈
+
+### Votre design, par API
+
+Associez vos thèmes Checkout Studio avec un simple identifiant.
+
+**Personnaliser le checkout →**](https://circus-pay.com/docs/themes/)
+
+## Une API, un point de départ
+
+Base URL
+```
+https://circus-pay.com/api
+```
+
+**À retenir**
+
+Cette documentation est publique. Seuls les appels API et la gestion de votre compte nécessitent une authentification.
+
+
+---
+
+# Votre premier paiement
+
+Créez un lien de paiement et connectez votre confirmation de commande.
+
+## 1. Préparer une clé de test
+
+Créez une clé de test dans votre espace marchand. Stockez-la sur votre serveur dans `CIRCUSPAY_SECRET_KEY`. N’insérez jamais votre clé secrète dans une page web ou une application mobile.
+
+## 2. Créer le checkout
+
+POST`/checkout/create.php`
+
+Terminal
+```
+curl "https://circus-pay.com/api/checkout/create.php" \
+  -H "Authorization: Bearer $CIRCUSPAY_SECRET_KEY" \
+  -H "Content-Type: application/json" \
+  --data '{
+  "amount": 2499,
+  "currency": "EUR",
+  "productName": "Ma commande",
+  "orderId": "ORDER-DEMO-001",
+  "successUrl": "https://example.com/payment/return",
+  "cancelUrl": "https://example.com/payment/cancel",
+  "testMode": true
+}'
+```
+
+JavaScript
+```
+const response = await fetch("https://circus-pay.com/api/checkout/create.php", {
+  method: "POST",
+  headers: {
+    Authorization: `Bearer ${process.env.CIRCUSPAY_SECRET_KEY}`,
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+  "amount": 2499,
+  "currency": "EUR",
+  "productName": "Ma commande",
+  "orderId": "ORDER-DEMO-001",
+  "successUrl": "https://example.com/payment/return",
+  "cancelUrl": "https://example.com/payment/cancel",
+  "testMode": true
+})
+});
+const result = await response.json();
+if (!response.ok || !result.success) {
+  throw new Error(result.error || "API request failed");
+}
+console.log(result);
+```
+
+PHP
+```
+<?php
+$ch = curl_init("https://circus-pay.com/api/checkout/create.php");
+curl_setopt_array($ch, [
+  CURLOPT_RETURNTRANSFER => true,
+  CURLOPT_TIMEOUT => 20,
+  CURLOPT_HTTPHEADER => [
+    "Authorization: Bearer " . getenv("CIRCUSPAY_SECRET_KEY"),
+    "Content-Type: application/json",
+  ],
+  CURLOPT_POST => true,
+  CURLOPT_POSTFIELDS => '{
+  "amount": 2499,
+  "currency": "EUR",
+  "productName": "Ma commande",
+  "orderId": "ORDER-DEMO-001",
+  "successUrl": "https://example.com/payment/return",
+  "cancelUrl": "https://example.com/payment/cancel",
+  "testMode": true
+}',
+]);
+$raw = curl_exec($ch);
+if ($raw === false) { throw new RuntimeException(curl_error($ch)); }
+$status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+curl_close($ch);
+$result = json_decode($raw, true, 512, JSON_THROW_ON_ERROR);
+if ($status >= 400 || empty($result["success"])) {
+  throw new RuntimeException($result["error"] ?? "API request failed");
+}
+```
+
+Python
+```
+import os, requests
+
+response = requests.post(
+    "https://circus-pay.com/api/checkout/create.php",
+    headers={"Authorization": "Bearer " + os.environ["CIRCUSPAY_SECRET_KEY"]},
+    json={'amount': 2499, 'currency': 'EUR', 'productName': 'Ma commande', 'orderId': 'ORDER-DEMO-001', 'successUrl': 'https://example.com/payment/return', 'cancelUrl': 'https://example.com/payment/cancel', 'testMode': True},
+    timeout=20,
+)
+response.raise_for_status()
+result = response.json()
+if not result.get("success"):
+    raise RuntimeError(result.get("error", "API request failed"))
+print(result)
+```
+
+**À retenir**
+
+Le montant est exprimé en unités mineures : `2499` correspond à **24,99 EUR**. Utilisez un `orderId` unique pour chaque nouvelle commande.
+
+## 3. Rediriger le client
+
+Lisez `url` dans la réponse JSON et redirigez le navigateur vers cette URL exacte. Le domaine peut varier selon la configuration de votre compte : ne le reconstruisez pas.
+
+Extrait de réponse illustratif
+```
+{
+  "success": true,
+  "token": "pay_EXAMPLE",
+  "url": "https://circus-pay.com/sandbox/pay_EXAMPLE",
+  "orderId": "ORDER-DEMO-001",
+  "test": true,
+  "mode": "test"
+}
+```
+
+## 4. Confirmer côté serveur
+
+Configurez un [webhook signé](https://circus-pay.com/docs/webhooks/) et vérifiez la commande, le montant, la devise et son statut. Une visite sur votre URL de retour n’est pas une preuve de paiement.
+
+## 5. Passer en production
+
+Après vos tests, utilisez une clé de production et retirez `testMode: true`. Confirmez que les moyens et les devises souhaités sont activés pour votre compte.
+
+
+---
+
+# Authentification
+
+Des requêtes HTTPS, une clé secrète et des réponses JSON.
+
+## Authentifier les requêtes
+
+Envoyez votre clé secrète dans l’en-tête `Authorization: Bearer`. Les clés historiques `sk_test_oni_…` et `sk_live_oni_…` restent compatibles.
+
+En-têtes
+```
+Authorization: Bearer YOUR_SECRET_KEY
+Content-Type: application/json
+```
+
+## Conserver les clés côté serveur
+
+Utilisez une variable d’environnement ou votre gestionnaire de secrets. Les exemples de cette documentation lisent `CIRCUSPAY_SECRET_KEY` ; aucune clé n’est saisie ni transmise depuis cette documentation.
+
+## Respecter les permissions
+
+Les opérations sensibles, notamment les reversements et la gestion des clés, peuvent exiger une session du portail. Une réponse `403` avec `session_required` indique qu’une clé API ne suffit pas.
+
+## Compatibilité
+
+**À retenir**
+
+La base recommandée est `https://circus-pay.com/api`. Les chemins historiques de vos intégrations existantes restent inchangés. Cette documentation n’introduit aucune migration obligatoire.
+
+
+---
+
+# Créer un checkout
+
+Générez une page de paiement hébergée pour une commande.
+
+POST`/checkout/create.php`
+
+Terminal
+```
+curl "https://circus-pay.com/api/checkout/create.php" \
+  -H "Authorization: Bearer $CIRCUSPAY_SECRET_KEY" \
+  -H "Content-Type: application/json" \
+  --data '{
+  "amount": 2499,
+  "currency": "EUR",
+  "productName": "Ma commande",
+  "orderId": "ORDER-DEMO-001",
+  "successUrl": "https://example.com/payment/return",
+  "cancelUrl": "https://example.com/payment/cancel"
+}'
+```
+
+JavaScript
+```
+const response = await fetch("https://circus-pay.com/api/checkout/create.php", {
+  method: "POST",
+  headers: {
+    Authorization: `Bearer ${process.env.CIRCUSPAY_SECRET_KEY}`,
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+  "amount": 2499,
+  "currency": "EUR",
+  "productName": "Ma commande",
+  "orderId": "ORDER-DEMO-001",
+  "successUrl": "https://example.com/payment/return",
+  "cancelUrl": "https://example.com/payment/cancel"
+})
+});
+const result = await response.json();
+if (!response.ok || !result.success) {
+  throw new Error(result.error || "API request failed");
+}
+console.log(result);
+```
+
+PHP
+```
+<?php
+$ch = curl_init("https://circus-pay.com/api/checkout/create.php");
+curl_setopt_array($ch, [
+  CURLOPT_RETURNTRANSFER => true,
+  CURLOPT_TIMEOUT => 20,
+  CURLOPT_HTTPHEADER => [
+    "Authorization: Bearer " . getenv("CIRCUSPAY_SECRET_KEY"),
+    "Content-Type: application/json",
+  ],
+  CURLOPT_POST => true,
+  CURLOPT_POSTFIELDS => '{
+  "amount": 2499,
+  "currency": "EUR",
+  "productName": "Ma commande",
+  "orderId": "ORDER-DEMO-001",
+  "successUrl": "https://example.com/payment/return",
+  "cancelUrl": "https://example.com/payment/cancel"
+}',
+]);
+$raw = curl_exec($ch);
+if ($raw === false) { throw new RuntimeException(curl_error($ch)); }
+$status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+curl_close($ch);
+$result = json_decode($raw, true, 512, JSON_THROW_ON_ERROR);
+if ($status >= 400 || empty($result["success"])) {
+  throw new RuntimeException($result["error"] ?? "API request failed");
+}
+```
+
+Python
+```
+import os, requests
+
+response = requests.post(
+    "https://circus-pay.com/api/checkout/create.php",
+    headers={"Authorization": "Bearer " + os.environ["CIRCUSPAY_SECRET_KEY"]},
+    json={'amount': 2499, 'currency': 'EUR', 'productName': 'Ma commande', 'orderId': 'ORDER-DEMO-001', 'successUrl': 'https://example.com/payment/return', 'cancelUrl': 'https://example.com/payment/cancel'},
+    timeout=20,
+)
+response.raise_for_status()
+result = response.json()
+if not result.get("success"):
+    raise RuntimeError(result.get("error", "API request failed"))
+print(result)
+```
+
+## Paramètres
+
+| Paramètre | Description | 
+| --- | --- |
+
+| `amount · integer · requis` | Montant positif en unités mineures. Exemple : `15000` pour 150 PLN. | 
+| `currency · string` | Devise, `EUR` par défaut. Sa disponibilité dépend du compte et du traitement configuré. | 
+| `orderId · string` | Votre référence de commande. Réutiliser la même référence peut renvoyer le lien existant ; ne l’utilisez pas pour une nouvelle commande. | 
+| `productName · string` | Libellé présenté au client. | 
+| `productDescription · string` | Texte affiché sous le nom du produit dans le récapitulatif. 5 000 caractères au plus. | 
+| `productImage · string` | Image du produit, affichée en vignette dans le récapitulatif. Adresse `https://` publique (2 048 caractères au plus) ou image `data:image/…;base64` (PNG, JPEG, WebP, GIF, AVIF) de 8 Mo au plus. Une valeur inutilisable est ignorée et signalée dans `warnings`. | 
+| `productSku · string` | Votre référence produit, enregistrée avec le lien et non affichée au client. 100 caractères au plus. | 
+| `customerEmail / customerName` | E-mail et nom du payeur. Envoyés seuls, ils sont proposés dans le formulaire et restent modifiables par le payeur. | 
+| `billingAddress · object` | Adresse de facturation du payeur : `countryCode` (code pays ISO à 2 lettres), `streetLine1`, `streetLine2`, `city`, `region`, `postcode`. | 
+| `prefillCustomer · boolean` | `true` enregistre l’e-mail, le nom et l’adresse avec le lien : le payeur arrive directement au paiement. Une valeur invalide renvoie HTTP 400. `false` garde le formulaire de contact. Refusé sur un lien `reusable`. | 
+| `paymentMethods · string[]` | Restriction des moyens proposés. Ne permet pas d’activer un moyen indisponible pour votre compte. | 
+| `theme_id · string` | Identifiant d’un thème actif appartenant à votre compte. Voir Checkout Studio. | 
+| `successUrl / cancelUrl` | Adresses de retour vers votre boutique. La confirmation du paiement se fait côté serveur. | 
+| `testMode · boolean` | Active le parcours de test. Une clé de test impose également ce mode. | 
+
+## Réponse
+
+Extrait illustratif · domaine fictif
+```
+{
+  "success": true,
+  "token": "pay_EXAMPLE",
+  "url": "https://checkout.example.com/checkout/pay_EXAMPLE",
+  "orderId": "ORDER-DEMO-001",
+  "test": false,
+  "mode": "live"
+}
+```
+
+La réponse peut aussi contenir `fallbackUrl`, `routing`, `ghostSite` et `theme_id`. Utilisez `url` comme destination et conservez votre référence de commande.
+
+La réponse contient aussi `product`, les informations produit enregistrées, et `warnings` quand une valeur a été corrigée : texte trop long coupé (`truncated`), image ignorée (`image_ignored`) ou image en `http://` (`image_not_https`). Le lien est créé dans tous les cas.
+
+Paiement direct : si la requête contient un `customerEmail` valide, un `customerName` d’au moins 2 caractères et une `billingAddress` complète (`countryCode`, `streetLine1`, `city`, `postcode`), le checkout saute l’étape de contact et ouvre directement le paiement, même sans `prefillCustomer`. La réponse indique alors `customerPrefill: "auto"`, `"explicit"` avec `prefillCustomer: true`, et `null` sinon. Des informations incomplètes ou invalides ne provoquent pas d’erreur : le formulaire habituel s’affiche. Ce mode ne s’applique pas aux liens `reusable`.
+
+## Réessayer sans dupliquer
+
+Pour un lien non réutilisable et une référence déjà existante, l’API peut renvoyer `reused: true` et `alreadyPaid`. Vérifiez ces champs et le statut avant de relancer un paiement. Ce comportement ne constitue pas une garantie générale d’idempotence pour tous les endpoints.
+
+
+---
+
+# Moyens de paiement
+
+Proposez les moyens compatibles avec votre compte, votre devise et votre checkout.
+
+## Lire la configuration du compte
+
+GET`/payment-methods.php`
+
+Terminal
+```
+curl "https://circus-pay.com/api/payment-methods.php" \
+  -H "Authorization: Bearer $CIRCUSPAY_SECRET_KEY"
+```
+
+JavaScript
+```
+const response = await fetch("https://circus-pay.com/api/payment-methods.php", {
+  method: "GET",
+  headers: {
+    Authorization: `Bearer ${process.env.CIRCUSPAY_SECRET_KEY}`
+  }
+});
+const result = await response.json();
+if (!response.ok || !result.success) {
+  throw new Error(result.error || "API request failed");
+}
+console.log(result);
+```
+
+PHP
+```
+<?php
+$ch = curl_init("https://circus-pay.com/api/payment-methods.php");
+curl_setopt_array($ch, [
+  CURLOPT_RETURNTRANSFER => true,
+  CURLOPT_TIMEOUT => 20,
+  CURLOPT_HTTPHEADER => [
+    "Authorization: Bearer " . getenv("CIRCUSPAY_SECRET_KEY"),
+    "Content-Type: application/json",
+  ],
+]);
+$raw = curl_exec($ch);
+if ($raw === false) { throw new RuntimeException(curl_error($ch)); }
+$status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+curl_close($ch);
+$result = json_decode($raw, true, 512, JSON_THROW_ON_ERROR);
+if ($status >= 400 || empty($result["success"])) {
+  throw new RuntimeException($result["error"] ?? "API request failed");
+}
+```
+
+Python
+```
+import os, requests
+
+response = requests.get(
+    "https://circus-pay.com/api/payment-methods.php",
+    headers={"Authorization": "Bearer " + os.environ["CIRCUSPAY_SECRET_KEY"]},
+    timeout=20,
+)
+response.raise_for_status()
+result = response.json()
+if not result.get("success"):
+    raise RuntimeError(result.get("error", "API request failed"))
+print(result)
+```
+
+La réponse contient `methods`. Pour chaque entrée, consultez notamment `id`, `enabled`, `available`, `currencies` et `unavailableReason`. La disponibilité finale dépend également du parcours de traitement sélectionné.
+
+## Restreindre un checkout
+
+JSON
+```
+{
+  "paymentMethods": ["card", "blik"]
+}
+```
+
+**À retenir**
+
+Cette liste restreint les moyens autorisés ; elle ne les active pas. Une liste vide ou composée uniquement de valeurs inconnues n’est pas une manière de désactiver tous les paiements : le code de création ignore alors cette restriction.
+
+## Exemple BLIK uniquement
+
+POST`/checkout/create.php`
+
+Terminal
+```
+curl "https://circus-pay.com/api/checkout/create.php" \
+  -H "Authorization: Bearer $CIRCUSPAY_SECRET_KEY" \
+  -H "Content-Type: application/json" \
+  --data '{
+  "amount": 15000,
+  "currency": "PLN",
+  "productName": "Commande BLIK",
+  "orderId": "BLIK-DEMO-001",
+  "paymentMethods": [
+    "blik"
+  ]
+}'
+```
+
+JavaScript
+```
+const response = await fetch("https://circus-pay.com/api/checkout/create.php", {
+  method: "POST",
+  headers: {
+    Authorization: `Bearer ${process.env.CIRCUSPAY_SECRET_KEY}`,
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+  "amount": 15000,
+  "currency": "PLN",
+  "productName": "Commande BLIK",
+  "orderId": "BLIK-DEMO-001",
+  "paymentMethods": [
+    "blik"
+  ]
+})
+});
+const result = await response.json();
+if (!response.ok || !result.success) {
+  throw new Error(result.error || "API request failed");
+}
+console.log(result);
+```
+
+PHP
+```
+<?php
+$ch = curl_init("https://circus-pay.com/api/checkout/create.php");
+curl_setopt_array($ch, [
+  CURLOPT_RETURNTRANSFER => true,
+  CURLOPT_TIMEOUT => 20,
+  CURLOPT_HTTPHEADER => [
+    "Authorization: Bearer " . getenv("CIRCUSPAY_SECRET_KEY"),
+    "Content-Type: application/json",
+  ],
+  CURLOPT_POST => true,
+  CURLOPT_POSTFIELDS => '{
+  "amount": 15000,
+  "currency": "PLN",
+  "productName": "Commande BLIK",
+  "orderId": "BLIK-DEMO-001",
+  "paymentMethods": [
+    "blik"
+  ]
+}',
+]);
+$raw = curl_exec($ch);
+if ($raw === false) { throw new RuntimeException(curl_error($ch)); }
+$status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+curl_close($ch);
+$result = json_decode($raw, true, 512, JSON_THROW_ON_ERROR);
+if ($status >= 400 || empty($result["success"])) {
+  throw new RuntimeException($result["error"] ?? "API request failed");
+}
+```
+
+Python
+```
+import os, requests
+
+response = requests.post(
+    "https://circus-pay.com/api/checkout/create.php",
+    headers={"Authorization": "Bearer " + os.environ["CIRCUSPAY_SECRET_KEY"]},
+    json={'amount': 15000, 'currency': 'PLN', 'productName': 'Commande BLIK', 'orderId': 'BLIK-DEMO-001', 'paymentMethods': ['blik']},
+    timeout=20,
+)
+response.raise_for_status()
+result = response.json()
+if not result.get("success"):
+    raise RuntimeError(result.get("error", "API request failed"))
+print(result)
+```
+
+Le compte doit autoriser BLIK et le parcours retenu doit accepter PLN. Pour ajouter la carte, utilisez `["blik", "card"]`.
+
+## Identifiants du catalogue
+
+| Paramètre | Description | 
+| --- | --- |
+
+| `card / applepay / googlepay` | Carte et portefeuilles. Compatibilité selon votre configuration et l’appareil du client. | 
+| `blik` | PLN | 
+| `p24` | PLN, EUR | 
+| `ideal / bancontact / eps` | EUR | 
+| `twint` | CHF | 
+| `multibanco / mb_way / satispay` | EUR | 
+| `klarna` | Selon les devises et l’activation du compte. | 
+| `sepa` | EUR · virement entrant ; ce n’est pas un prélèvement SEPA. | 
+| `ach` | USD · virement entrant. | 
+| `crypto` | Disponibilité, actifs et réseaux selon votre compte. | 
+
+## Paiements avec redirection
+
+Laissez le checkout gérer le départ vers la banque ou le prestataire et son retour. Votre boutique reçoit ensuite la confirmation serveur ; elle ne doit pas considérer un paramètre d’URL ou un retour navigateur comme une preuve de succès.
+
+
+---
+
+# Checkout Studio & thèmes
+
+Conservez votre identité visuelle dans chaque lien créé par API.
+
+## Utiliser un thème enregistré
+
+Créez et activez votre thème dans Checkout Studio. Copiez son identifiant, puis transmettez-le dans `theme_id` lors de la création du checkout.
+
+POST`/checkout/create.php`
+
+Terminal
+```
+curl "https://circus-pay.com/api/checkout/create.php" \
+  -H "Authorization: Bearer $CIRCUSPAY_SECRET_KEY" \
+  -H "Content-Type: application/json" \
+  --data '{
+  "amount": 2499,
+  "currency": "EUR",
+  "productName": "Ma commande",
+  "orderId": "ORDER-DEMO-001",
+  "successUrl": "https://example.com/payment/return",
+  "cancelUrl": "https://example.com/payment/cancel",
+  "theme_id": "ma-boutique"
+}'
+```
+
+JavaScript
+```
+const response = await fetch("https://circus-pay.com/api/checkout/create.php", {
+  method: "POST",
+  headers: {
+    Authorization: `Bearer ${process.env.CIRCUSPAY_SECRET_KEY}`,
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+  "amount": 2499,
+  "currency": "EUR",
+  "productName": "Ma commande",
+  "orderId": "ORDER-DEMO-001",
+  "successUrl": "https://example.com/payment/return",
+  "cancelUrl": "https://example.com/payment/cancel",
+  "theme_id": "ma-boutique"
+})
+});
+const result = await response.json();
+if (!response.ok || !result.success) {
+  throw new Error(result.error || "API request failed");
+}
+console.log(result);
+```
+
+PHP
+```
+<?php
+$ch = curl_init("https://circus-pay.com/api/checkout/create.php");
+curl_setopt_array($ch, [
+  CURLOPT_RETURNTRANSFER => true,
+  CURLOPT_TIMEOUT => 20,
+  CURLOPT_HTTPHEADER => [
+    "Authorization: Bearer " . getenv("CIRCUSPAY_SECRET_KEY"),
+    "Content-Type: application/json",
+  ],
+  CURLOPT_POST => true,
+  CURLOPT_POSTFIELDS => '{
+  "amount": 2499,
+  "currency": "EUR",
+  "productName": "Ma commande",
+  "orderId": "ORDER-DEMO-001",
+  "successUrl": "https://example.com/payment/return",
+  "cancelUrl": "https://example.com/payment/cancel",
+  "theme_id": "ma-boutique"
+}',
+]);
+$raw = curl_exec($ch);
+if ($raw === false) { throw new RuntimeException(curl_error($ch)); }
+$status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+curl_close($ch);
+$result = json_decode($raw, true, 512, JSON_THROW_ON_ERROR);
+if ($status >= 400 || empty($result["success"])) {
+  throw new RuntimeException($result["error"] ?? "API request failed");
+}
+```
+
+Python
+```
+import os, requests
+
+response = requests.post(
+    "https://circus-pay.com/api/checkout/create.php",
+    headers={"Authorization": "Bearer " + os.environ["CIRCUSPAY_SECRET_KEY"]},
+    json={'amount': 2499, 'currency': 'EUR', 'productName': 'Ma commande', 'orderId': 'ORDER-DEMO-001', 'successUrl': 'https://example.com/payment/return', 'cancelUrl': 'https://example.com/payment/cancel', 'theme_id': 'ma-boutique'},
+    timeout=20,
+)
+response.raise_for_status()
+result = response.json()
+if not result.get("success"):
+    raise RuntimeError(result.get("error", "API request failed"))
+print(result)
+```
+
+## Un design conservé pour le lien
+
+L’API vérifie que le thème est actif et appartient à votre compte. Sa configuration est enregistrée avec le lien. Une configuration de marque imposée à votre compte peut prendre la priorité.
+
+## Format et erreurs
+
+| Paramètre | Description | 
+| --- | --- |
+
+| `theme_id` | 1 à 40 caractères : lettres minuscules, chiffres et tirets. | 
+| `invalid_theme_id` | Identifiant mal formé. | 
+| `theme_not_found` | Thème absent, inactif ou non accessible pour ce compte. | 
+| `conflicting_theme_id` | Les paramètres theme_id, themeId ou template fournis se contredisent. | 
+| `theme_unavailable` | Le thème ne peut pas être chargé ou conservé pour le lien. | 
+
+**À retenir**
+
+Sans `theme_id`, votre intégration continue d’utiliser son comportement habituel. Le paramètre historique `template` conserve son traitement de compatibilité ; pour un thème enregistré, privilégiez `theme_id`.
+
+
+---
+
+# Transactions & statuts
+
+Retrouvez une commande et contrôlez son statut côté serveur.
+
+## Rechercher une commande
+
+GET`/transactions.php?order_id=ORDER-DEMO-001`
+
+Terminal
+```
+curl "https://circus-pay.com/api/transactions.php?order_id=ORDER-DEMO-001" \
+  -H "Authorization: Bearer $CIRCUSPAY_SECRET_KEY"
+```
+
+JavaScript
+```
+const response = await fetch("https://circus-pay.com/api/transactions.php?order_id=ORDER-DEMO-001", {
+  method: "GET",
+  headers: {
+    Authorization: `Bearer ${process.env.CIRCUSPAY_SECRET_KEY}`
+  }
+});
+const result = await response.json();
+if (!response.ok || !result.success) {
+  throw new Error(result.error || "API request failed");
+}
+console.log(result);
+```
+
+PHP
+```
+<?php
+$ch = curl_init("https://circus-pay.com/api/transactions.php?order_id=ORDER-DEMO-001");
+curl_setopt_array($ch, [
+  CURLOPT_RETURNTRANSFER => true,
+  CURLOPT_TIMEOUT => 20,
+  CURLOPT_HTTPHEADER => [
+    "Authorization: Bearer " . getenv("CIRCUSPAY_SECRET_KEY"),
+    "Content-Type: application/json",
+  ],
+]);
+$raw = curl_exec($ch);
+if ($raw === false) { throw new RuntimeException(curl_error($ch)); }
+$status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+curl_close($ch);
+$result = json_decode($raw, true, 512, JSON_THROW_ON_ERROR);
+if ($status >= 400 || empty($result["success"])) {
+  throw new RuntimeException($result["error"] ?? "API request failed");
+}
+```
+
+Python
+```
+import os, requests
+
+response = requests.get(
+    "https://circus-pay.com/api/transactions.php?order_id=ORDER-DEMO-001",
+    headers={"Authorization": "Bearer " + os.environ["CIRCUSPAY_SECRET_KEY"]},
+    timeout=20,
+)
+response.raise_for_status()
+result = response.json()
+if not result.get("success"):
+    raise RuntimeError(result.get("error", "API request failed"))
+print(result)
+```
+
+Exemple · aucune transaction finalisée
+```
+{
+  "success": true,
+  "orderId": "ORDER-DEMO-001",
+  "status": "pending",
+  "paid": false,
+  "url": null
+}
+```
+
+## Interpréter le résultat
+
+Quand une transaction existe, la réponse contient `transaction` avec notamment `id`, `order_id`, `amount`, `currency` et `status`. Pour cette recherche, `paid` est vrai si le statut est `success`.
+
+| Paramètre | Description | 
+| --- | --- |
+
+| `success` | Paiement réussi. Vérifiez également la référence, le montant et la devise. | 
+| `pending` | Paiement non finalisé. Ne déclenchez pas la livraison. | 
+| `failed` | Tentative échouée. | 
+| `refunded` | Paiement remboursé. | 
+
+## Autres lectures
+
+Endpoints
+```
+GET /transactions.php?id=123
+GET /transactions.php
+```
+
+La lecture par ID renvoie `transaction`. La liste renvoie `transactions`, limitée aux 200 entrées les plus récentes. Le format varie selon la recherche utilisée.
+
+
+---
+
+# Liens de paiement
+
+Retrouvez les liens créés par votre intégration.
+
+## Lister les liens API
+
+GET`/payment-links.php?source=api`
+
+Terminal
+```
+curl "https://circus-pay.com/api/payment-links.php?source=api" \
+  -H "Authorization: Bearer $CIRCUSPAY_SECRET_KEY"
+```
+
+JavaScript
+```
+const response = await fetch("https://circus-pay.com/api/payment-links.php?source=api", {
+  method: "GET",
+  headers: {
+    Authorization: `Bearer ${process.env.CIRCUSPAY_SECRET_KEY}`
+  }
+});
+const result = await response.json();
+if (!response.ok || !result.success) {
+  throw new Error(result.error || "API request failed");
+}
+console.log(result);
+```
+
+PHP
+```
+<?php
+$ch = curl_init("https://circus-pay.com/api/payment-links.php?source=api");
+curl_setopt_array($ch, [
+  CURLOPT_RETURNTRANSFER => true,
+  CURLOPT_TIMEOUT => 20,
+  CURLOPT_HTTPHEADER => [
+    "Authorization: Bearer " . getenv("CIRCUSPAY_SECRET_KEY"),
+    "Content-Type: application/json",
+  ],
+]);
+$raw = curl_exec($ch);
+if ($raw === false) { throw new RuntimeException(curl_error($ch)); }
+$status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+curl_close($ch);
+$result = json_decode($raw, true, 512, JSON_THROW_ON_ERROR);
+if ($status >= 400 || empty($result["success"])) {
+  throw new RuntimeException($result["error"] ?? "API request failed");
+}
+```
+
+Python
+```
+import os, requests
+
+response = requests.get(
+    "https://circus-pay.com/api/payment-links.php?source=api",
+    headers={"Authorization": "Bearer " + os.environ["CIRCUSPAY_SECRET_KEY"]},
+    timeout=20,
+)
+response.raise_for_status()
+result = response.json()
+if not result.get("success"):
+    raise RuntimeError(result.get("error", "API request failed"))
+print(result)
+```
+
+## Choisir la source
+
+| Paramètre | Description | 
+| --- | --- |
+
+| `source=api` | Liens créés par une intégration. | 
+| `source=dashboard` | Liens créés dans le portail. Valeur par défaut. | 
+| `source=all` | Toutes les sources. | 
+
+**À retenir**
+
+L’absence de vos liens dans la liste par défaut ne signifie pas que la création a échoué. Pour une intégration, demandez explicitement `source=api` ou `source=all`.
+
+## Créer un lien
+
+Utilisez [POST /checkout/create.php](https://circus-pay.com/docs/create-payment/). Conservez `orderId` et `url` dans votre système pour relier la commande au checkout.
+
+
+---
+
+# Webhooks
+
+Recevez les événements de paiement directement sur votre serveur.
+
+## Créer une destination
+
+POST`/webhooks.php`
+
+Terminal
+```
+curl "https://circus-pay.com/api/webhooks.php" \
+  -H "Authorization: Bearer $CIRCUSPAY_SECRET_KEY" \
+  -H "Content-Type: application/json" \
+  --data '{
+  "url": "https://example.com/webhooks/circuspay",
+  "events": [
+    "payment.succeeded",
+    "payment.failed",
+    "payment.refunded"
+  ],
+  "description": "Boutique principale"
+}'
+```
+
+JavaScript
+```
+const response = await fetch("https://circus-pay.com/api/webhooks.php", {
+  method: "POST",
+  headers: {
+    Authorization: `Bearer ${process.env.CIRCUSPAY_SECRET_KEY}`,
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+  "url": "https://example.com/webhooks/circuspay",
+  "events": [
+    "payment.succeeded",
+    "payment.failed",
+    "payment.refunded"
+  ],
+  "description": "Boutique principale"
+})
+});
+const result = await response.json();
+if (!response.ok || !result.success) {
+  throw new Error(result.error || "API request failed");
+}
+console.log(result);
+```
+
+PHP
+```
+<?php
+$ch = curl_init("https://circus-pay.com/api/webhooks.php");
+curl_setopt_array($ch, [
+  CURLOPT_RETURNTRANSFER => true,
+  CURLOPT_TIMEOUT => 20,
+  CURLOPT_HTTPHEADER => [
+    "Authorization: Bearer " . getenv("CIRCUSPAY_SECRET_KEY"),
+    "Content-Type: application/json",
+  ],
+  CURLOPT_POST => true,
+  CURLOPT_POSTFIELDS => '{
+  "url": "https://example.com/webhooks/circuspay",
+  "events": [
+    "payment.succeeded",
+    "payment.failed",
+    "payment.refunded"
+  ],
+  "description": "Boutique principale"
+}',
+]);
+$raw = curl_exec($ch);
+if ($raw === false) { throw new RuntimeException(curl_error($ch)); }
+$status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+curl_close($ch);
+$result = json_decode($raw, true, 512, JSON_THROW_ON_ERROR);
+if ($status >= 400 || empty($result["success"])) {
+  throw new RuntimeException($result["error"] ?? "API request failed");
+}
+```
+
+Python
+```
+import os, requests
+
+response = requests.post(
+    "https://circus-pay.com/api/webhooks.php",
+    headers={"Authorization": "Bearer " + os.environ["CIRCUSPAY_SECRET_KEY"]},
+    json={'url': 'https://example.com/webhooks/circuspay', 'events': ['payment.succeeded', 'payment.failed', 'payment.refunded'], 'description': 'Boutique principale'},
+    timeout=20,
+)
+response.raise_for_status()
+result = response.json()
+if not result.get("success"):
+    raise RuntimeError(result.get("error", "API request failed"))
+print(result)
+```
+
+Conservez le `webhook.secret` renvoyé lors de la création dans `CIRCUSPAY_WEBHOOK_SECRET`. Il sert à vérifier les signatures ; il est distinct de votre clé API.
+
+## Vérifier la signature
+
+`X-ONIPAY-Signature` contient le HMAC-SHA256 hexadécimal du corps HTTP brut, calculé avec le secret du webhook. Vérifiez le corps exact reçu, avant toute ré-encodage JSON.
+
+PHP · vérification de signature
+```
+<?php
+$raw = file_get_contents('php://input');
+$received = $_SERVER['HTTP_X_ONIPAY_SIGNATURE'] ?? '';
+$secret = getenv('CIRCUSPAY_WEBHOOK_SECRET');
+if (!$secret || !preg_match('/^[a-f0-9]{64}$/', $received)) {
+    http_response_code(400); exit;
+}
+$expected = hash_hmac('sha256', $raw, $secret);
+if (!hash_equals($expected, $received)) {
+    http_response_code(400); exit;
+}
+$event = json_decode($raw, true);
+if (!is_array($event)) { http_response_code(400); exit; }
+// Persist the event durably before returning 2xx.
+// Deduplicate fulfilment by your order + transaction reference.
+// Verify order, amount, currency and final status server-side.
+// Return 5xx if durable processing/queuing fails.
+
+```
+
+**À retenir**
+
+Ce fragment vérifie uniquement la signature. Ajoutez votre stockage durable, la déduplication et votre logique de commande avant de répondre avec un statut 2xx. Le délai de livraison HTTP est de 10 secondes.
+
+## Traiter les événements
+
+| Paramètre | Description | 
+| --- | --- |
+
+| `payment.succeeded` | Vérifier le paiement puis confirmer la commande une seule fois. | 
+| `payment.failed` | Enregistrer l’échec de la tentative sans confirmer la commande. | 
+| `payment.refunded` | Synchroniser l’état du remboursement. | 
+| `webhook.test` | Test technique de votre destination. Ne déclenche aucune livraison de commande. | 
+
+Les événements de paiement utilisent une enveloppe avec `type`, `created` et `data`. Le contenu de `data` dépend du flux. Ne supposez pas que tous les événements partagent un schéma identique ; rapprochez les références avec vos transactions.
+
+## Tester la réception
+
+POST`/webhooks.php?action=test`
+
+Terminal
+```
+curl "https://circus-pay.com/api/webhooks.php?action=test" \
+  -H "Authorization: Bearer $CIRCUSPAY_SECRET_KEY" \
+  -H "Content-Type: application/json" \
+  --data '{
+  "id": 123
+}'
+```
+
+JavaScript
+```
+const response = await fetch("https://circus-pay.com/api/webhooks.php?action=test", {
+  method: "POST",
+  headers: {
+    Authorization: `Bearer ${process.env.CIRCUSPAY_SECRET_KEY}`,
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+  "id": 123
+})
+});
+const result = await response.json();
+if (!response.ok || !result.success) {
+  throw new Error(result.error || "API request failed");
+}
+console.log(result);
+```
+
+PHP
+```
+<?php
+$ch = curl_init("https://circus-pay.com/api/webhooks.php?action=test");
+curl_setopt_array($ch, [
+  CURLOPT_RETURNTRANSFER => true,
+  CURLOPT_TIMEOUT => 20,
+  CURLOPT_HTTPHEADER => [
+    "Authorization: Bearer " . getenv("CIRCUSPAY_SECRET_KEY"),
+    "Content-Type: application/json",
+  ],
+  CURLOPT_POST => true,
+  CURLOPT_POSTFIELDS => '{
+  "id": 123
+}',
+]);
+$raw = curl_exec($ch);
+if ($raw === false) { throw new RuntimeException(curl_error($ch)); }
+$status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+curl_close($ch);
+$result = json_decode($raw, true, 512, JSON_THROW_ON_ERROR);
+if ($status >= 400 || empty($result["success"])) {
+  throw new RuntimeException($result["error"] ?? "API request failed");
+}
+```
+
+Python
+```
+import os, requests
+
+response = requests.post(
+    "https://circus-pay.com/api/webhooks.php?action=test",
+    headers={"Authorization": "Bearer " + os.environ["CIRCUSPAY_SECRET_KEY"]},
+    json={'id': 123},
+    timeout=20,
+)
+response.raise_for_status()
+result = response.json()
+if not result.get("success"):
+    raise RuntimeError(result.get("error", "API request failed"))
+print(result)
+```
+
+## Consulter les livraisons
+
+GET`/webhooks.php?id=123&logs=1`
+
+Terminal
+```
+curl "https://circus-pay.com/api/webhooks.php?id=123&logs=1" \
+  -H "Authorization: Bearer $CIRCUSPAY_SECRET_KEY"
+```
+
+JavaScript
+```
+const response = await fetch("https://circus-pay.com/api/webhooks.php?id=123&logs=1", {
+  method: "GET",
+  headers: {
+    Authorization: `Bearer ${process.env.CIRCUSPAY_SECRET_KEY}`
+  }
+});
+const result = await response.json();
+if (!response.ok || !result.success) {
+  throw new Error(result.error || "API request failed");
+}
+console.log(result);
+```
+
+PHP
+```
+<?php
+$ch = curl_init("https://circus-pay.com/api/webhooks.php?id=123&logs=1");
+curl_setopt_array($ch, [
+  CURLOPT_RETURNTRANSFER => true,
+  CURLOPT_TIMEOUT => 20,
+  CURLOPT_HTTPHEADER => [
+    "Authorization: Bearer " . getenv("CIRCUSPAY_SECRET_KEY"),
+    "Content-Type: application/json",
+  ],
+]);
+$raw = curl_exec($ch);
+if ($raw === false) { throw new RuntimeException(curl_error($ch)); }
+$status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+curl_close($ch);
+$result = json_decode($raw, true, 512, JSON_THROW_ON_ERROR);
+if ($status >= 400 || empty($result["success"])) {
+  throw new RuntimeException($result["error"] ?? "API request failed");
+}
+```
+
+Python
+```
+import os, requests
+
+response = requests.get(
+    "https://circus-pay.com/api/webhooks.php?id=123&logs=1",
+    headers={"Authorization": "Bearer " + os.environ["CIRCUSPAY_SECRET_KEY"]},
+    timeout=20,
+)
+response.raise_for_status()
+result = response.json()
+if not result.get("success"):
+    raise RuntimeError(result.get("error", "API request failed"))
+print(result)
+```
+
+Remplacez 123 par votre identifiant de webhook. La réponse `logs` contient les 50 dernières livraisons, notamment le code HTTP, la durée et l’erreur éventuelle.
+
+
+---
+
+# Mode test
+
+Validez votre parcours avant d’encaisser un paiement réel.
+
+## Créer un checkout de test
+
+POST`/checkout/create.php`
+
+Terminal
+```
+curl "https://circus-pay.com/api/checkout/create.php" \
+  -H "Authorization: Bearer $CIRCUSPAY_SECRET_KEY" \
+  -H "Content-Type: application/json" \
+  --data '{
+  "amount": 1000,
+  "currency": "EUR",
+  "orderId": "TEST-DEMO-001",
+  "testMode": true
+}'
+```
+
+JavaScript
+```
+const response = await fetch("https://circus-pay.com/api/checkout/create.php", {
+  method: "POST",
+  headers: {
+    Authorization: `Bearer ${process.env.CIRCUSPAY_SECRET_KEY}`,
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+  "amount": 1000,
+  "currency": "EUR",
+  "orderId": "TEST-DEMO-001",
+  "testMode": true
+})
+});
+const result = await response.json();
+if (!response.ok || !result.success) {
+  throw new Error(result.error || "API request failed");
+}
+console.log(result);
+```
+
+PHP
+```
+<?php
+$ch = curl_init("https://circus-pay.com/api/checkout/create.php");
+curl_setopt_array($ch, [
+  CURLOPT_RETURNTRANSFER => true,
+  CURLOPT_TIMEOUT => 20,
+  CURLOPT_HTTPHEADER => [
+    "Authorization: Bearer " . getenv("CIRCUSPAY_SECRET_KEY"),
+    "Content-Type: application/json",
+  ],
+  CURLOPT_POST => true,
+  CURLOPT_POSTFIELDS => '{
+  "amount": 1000,
+  "currency": "EUR",
+  "orderId": "TEST-DEMO-001",
+  "testMode": true
+}',
+]);
+$raw = curl_exec($ch);
+if ($raw === false) { throw new RuntimeException(curl_error($ch)); }
+$status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+curl_close($ch);
+$result = json_decode($raw, true, 512, JSON_THROW_ON_ERROR);
+if ($status >= 400 || empty($result["success"])) {
+  throw new RuntimeException($result["error"] ?? "API request failed");
+}
+```
+
+Python
+```
+import os, requests
+
+response = requests.post(
+    "https://circus-pay.com/api/checkout/create.php",
+    headers={"Authorization": "Bearer " + os.environ["CIRCUSPAY_SECRET_KEY"]},
+    json={'amount': 1000, 'currency': 'EUR', 'orderId': 'TEST-DEMO-001', 'testMode': True},
+    timeout=20,
+)
+response.raise_for_status()
+result = response.json()
+if not result.get("success"):
+    raise RuntimeError(result.get("error", "API request failed"))
+print(result)
+```
+
+Une clé de test impose ce mode. La réponse indique `test: true`, `mode: "test"` et une URL de sandbox. Vérifiez ces valeurs avant de poursuivre.
+
+## Vérifier votre intégration
+
+- Créer une nouvelle commande avec une référence unique.
+- Ouvrir l’URL de sandbox renvoyée et suivre son parcours de simulation.
+- Vérifier la réception de la notification sur votre environnement de test.
+- Vérifier que plusieurs notifications ne produisent pas plusieurs livraisons.
+- Tester l’échec et le retour à la boutique.
+
+**À retenir**
+
+Le mode test n’encaisse pas auprès d’un prestataire réel. Il ne prouve pas qu’un moyen ou une devise est activé pour votre compte de production. Les webhooks de test peuvent atteindre vos destinations configurées : isolez votre traitement de test.
+
+
+---
+
+# Erreurs & dépannage
+
+Comprenez une réponse et trouvez la prochaine action.
+
+## Lire une erreur
+
+Exemple illustratif
+```
+{
+  "success": false,
+  "code": "currency_unsupported",
+  "error": "La devise demandée n’est pas disponible."
+}
+```
+
+Vérifiez à la fois le code HTTP et `success`. Le champ `code` n’est pas présent dans toutes les erreurs ; `error` fournit un message.
+
+| Paramètre | Description | 
+| --- | --- |
+
+| `400` | Paramètre invalide ou manquant. Vérifiez le montant, la devise et le corps JSON. | 
+| `401` | Authentification absente ou invalide. Vérifiez l’en-tête Bearer et votre clé. | 
+| `403 / session_required` | Action réservée à une session du portail. | 
+| `404` | Ressource introuvable pour votre compte. | 
+| `405` | Méthode HTTP incorrecte. | 
+| `currency_unsupported` | Devise indisponible pour le traitement de ce paiement. | 
+| `theme_not_found` | Vérifiez l’identifiant et l’activation de votre thème. | 
+| `cluster_unavailable` | Le traitement dédié demandé n’est pas disponible. | 
+| `5xx` | Erreur serveur. Vérifiez le statut de la commande avant de réessayer sa création. | 
+
+## Le webhook ne confirme pas la commande
+
+Consultez les journaux de livraison, vérifiez l’URL publique HTTPS et la réponse de votre serveur. Contrôlez la signature sur le corps brut, puis rapprochez la commande via l’API des transactions.
+
+## Contacter le support
+
+Communiquez la date et l’heure, le chemin API, votre référence de commande et le message d’erreur. Masquez les clés et les données personnelles. [Contacter CircusPay →](https://circus-pay.com/contact/)
+
+
+---
+
+# Intégrations
+
+Utilisez les outils et les bibliothèques de votre environnement.
+
+## REST, sans dépendance imposée
+
+L’API utilise HTTPS et JSON. Les exemples de cette documentation fonctionnent avec cURL, fetch sous Node.js, l’extension cURL de PHP et requests sous Python. Ce sont des exemples d’intégration, pas des SDK officiels.
+
+## Connecteurs e-commerce
+
+Retrouvez les connecteurs proposés et leur état de disponibilité sur la [page des intégrations](https://circus-pay.com/integrations/). Utilisez le module adapté à votre boutique et à votre compte.
+
+## Documentation pour vos outils
+
+Une version texte publique reprend ces guides pour vos outils de développement et assistants de code.
+
+[Télécharger la référence texte ↓](https://circus-pay.com/docs/reference.txt)
+
+## Compatibilité des intégrations existantes
+
+La publication de ce centre de documentation ne change ni les endpoints, ni les clés, ni le moteur de paiement. Vous pouvez conserver votre intégration existante et adopter les options supplémentaires au rythme de vos besoins.
+
+
+---
+
+# Skills & outils IA
+
+Intégrez CircusPay avec votre assistant de développement.
+
+BUILT FOR DEVELOPERS & AGENTS
+
+## Votre assistant.
+La bonne documentation.
+
+Donnez à votre outil de développement les paramètres réels de CircusPay, les exemples et les règles de confirmation des paiements.
+
+[Télécharger le skill ↓](https://circus-pay.com/docs/circuspay-integration.zip)
+
+## Choisir le bon format
+
+[↗
+
+### llms.txt
+
+Index léger : guides, référence complète et skill.
+
+**Ouvrir l’index →**](https://circus-pay.com/docs/llms.txt)[≡
+
+### Référence complète
+
+Une version Markdown avec les blocs de code conservés.
+
+**Ouvrir la référence →**](https://circus-pay.com/docs/llms-full.txt)[⌘
+
+### Skill d’intégration
+
+Un point d’entrée court et six références ciblées pour votre assistant.
+
+**Lire le SKILL.md →**](https://circus-pay.com/docs/skills/circuspay-integration/SKILL.md)[↓
+
+### Pack téléchargeable
+
+Le skill et ses références dans un dossier prêt à ajouter à votre projet.
+
+**Télécharger le ZIP →**](https://circus-pay.com/docs/circuspay-integration.zip)
+
+## Utiliser le skill
+
+- Téléchargez et décompressez le ZIP.
+- Ajoutez le dossier `circuspay-integration` à l’emplacement de skills reconnu par votre outil. Vous pouvez aussi joindre le fichier SKILL.md et ses références à votre assistant.
+- Demandez l’intégration souhaitée et précisez votre langage, votre devise et vos moyens de paiement.
+- Configurez la clé dans l’environnement de votre serveur. Ne la collez pas dans la conversation.
+
+**Selon votre outil**
+
+La découverte automatique des skills dépend de votre assistant. Le pack contient des fichiers Markdown standards, lisibles également comme contexte dans Claude Code, Codex ou un autre outil de développement.
+
+## Un exemple de demande
+
+Prompt à adapter
+```
+Lis le skill circuspay-integration et ses références utiles.
+Intègre un checkout CircusPay dans mon backend Node.js existant.
+Utilise le mode test, une commande de 150 PLN et BLIK uniquement.
+Lis la clé depuis CIRCUSPAY_SECRET_KEY côté serveur.
+Ajoute la vérification des webhooks et une confirmation idempotente.
+Conserve les intégrations existantes. Ne crée aucun paiement réel.
+```
+
+## Références ciblées
+
+Chaque guide est disponible en Markdown : [création de checkout](https://circus-pay.com/docs/markdown/create-payment.md), [moyens de paiement](https://circus-pay.com/docs/markdown/payment-methods.md), [thèmes](https://circus-pay.com/docs/markdown/themes.md), [webhooks](https://circus-pay.com/docs/markdown/webhooks.md), [transactions](https://circus-pay.com/docs/markdown/transactions.md) et [mode test](https://circus-pay.com/docs/markdown/testing.md).

@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+storybook-static/
+playwright-report/
+test-results/
+.lighthouseci/
+coverage/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example

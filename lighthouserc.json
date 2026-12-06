@@ -1,0 +1,22 @@
+{
+  "ci": {
+    "collect": {
+      "staticDistDir": "./out",
+      "url": [
+        "http://localhost/index.html",
+        "http://localhost/products/merchant-accounts/index.html",
+        "http://localhost/docs/en/index.html",
+        "http://localhost/status/index.html",
+        "http://localhost/app/login/index.html"
+      ],
+      "numberOfRuns": 1
+    },
+    "assert": {
+      "preset": "lighthouse:no-pwa"
+    },
+    "upload": {
+      "target": "filesystem",
+      "outputDir": "./.lighthouseci"
+    }
+  }
+}

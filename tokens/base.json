@@ -1,0 +1,14 @@
+{
+  "color": {
+    "paper": { "value": "#fbfcfe" },
+    "blue": { "value": "#075bfa" },
+    "muted": { "value": "#536579" },
+    "tint": { "value": "#f1f6fd" },
+    "navy": { "value": "#061c31" },
+    "line": { "value": "#dce4ed" },
+    "ink": { "value": "#102439" }
+  },
+  "radius": {
+    "md": { "value": "12px" }
+  }
+}
