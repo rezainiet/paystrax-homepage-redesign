@@ -2680,10 +2680,10 @@ a.hp-hero-pill:hover {
     font-size: clamp(1.8rem, 7.6vw, 2.25rem);
   }
   .hp-hero {
-    padding-block: 36px 32px;
+    padding-block: 28px 24px;
   }
   .hp-hero-grid {
-    gap: 24px;
+    gap: 18px;
   }
   .hp-hero h1 {
     font-size: clamp(2rem, 8.2vw, 2.6rem);
