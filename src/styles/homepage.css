@@ -2704,20 +2704,45 @@ a.hp-hero-pill:hover {
     aspect-ratio: 1.28 / 1;
     border-radius: 14px;
   }
+  .hp-hero-visual {
+    position: relative;
+  }
   .hp-hero-bar {
-    gap: 8px;
-    margin-top: 9px;
+    position: absolute;
+    inset: 0;
+    display: block;
+    margin: 0;
+    padding: 0;
+    pointer-events: none;
   }
   .hp-hero-pill,
   .hp-hero-pill:first-child,
   .hp-hero-pill:last-child {
-    min-height: 60px;
-    padding: 9px 8px;
+    position: absolute;
+    bottom: 20%;
+    top: auto;
+    width: 47%;
+    max-width: none;
+    min-height: 54px;
+    padding: 8px;
     gap: 7px;
+    border: 1px solid rgb(255 255 255 / 82%);
+    border-radius: 12px;
+    background: rgb(255 255 255 / 92%);
+    box-shadow: 0 8px 22px rgb(11 33 56 / 16%);
+    backdrop-filter: blur(12px);
+    pointer-events: auto;
+  }
+  .hp-hero-pill:first-child {
+    left: 3%;
+  }
+  .hp-hero-pill:last-child {
+    right: 3%;
   }
   .hp-hero-pill-icon {
     width: 28px;
     height: 28px;
+    flex-shrink: 0;
   }
   .hp-hero-pill b {
     font-size: 12px;
