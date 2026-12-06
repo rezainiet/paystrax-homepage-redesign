@@ -67,18 +67,6 @@ export const NAV_GROUPS: NavGroup[] = [
         desc: "Connected provider and channel routing.",
       },
       {
-        label: "My clusters",
-        href: "/infrastructure/clusters/",
-        desc: "Dedicated cluster management.",
-        badge: "Soon",
-      },
-      {
-        label: "Invoicing",
-        href: "/infrastructure/invoicing/",
-        desc: "Structured billing and invoice workflows.",
-        badge: "Soon",
-      },
-      {
         label: "API & integrations",
         href: "/developers/",
         desc: "Developer guides and store integrations.",
@@ -218,8 +206,7 @@ export const ECOSYSTEM_PRODUCTS = [
     img480: "/design/preview/product-accounts-480.webp",
     alt: "Illustration of Merchant Accounts",
     title: "Merchant Accounts",
-    description:
-      "A payment setup shaped around your business, markets and processing needs.",
+    description: "A payment setup shaped around your business, markets and processing needs.",
     tag: "Core Account",
   },
   {
@@ -228,8 +215,7 @@ export const ECOSYSTEM_PRODUCTS = [
     img480: "/design/preview/product-gateway-480.webp",
     alt: "Illustration of Payment Gateway",
     title: "Payment Gateway",
-    description:
-      "Bring your payment integration, transaction tracking and notifications together.",
+    description: "Bring your payment integration, transaction tracking and notifications together.",
     tag: "Integration",
   },
   {
@@ -238,8 +224,7 @@ export const ECOSYSTEM_PRODUCTS = [
     img480: "/design/preview/product-checkout-480.webp",
     alt: "Illustration of Checkout Studio",
     title: "Checkout Studio",
-    description:
-      "Create a checkout that feels like your brand, across payment methods.",
+    description: "Create a checkout that feels like your brand, across payment methods.",
     tag: "Experience",
   },
   {
@@ -258,8 +243,7 @@ export const ECOSYSTEM_PRODUCTS = [
     img480: "/design/preview/product-kyc-480.webp",
     alt: "Illustration of KYC Management",
     title: "KYC Management",
-    description:
-      "A clear path from business information to document review and onboarding.",
+    description: "A clear path from business information to document review and onboarding.",
     tag: "Onboarding",
   },
   {
@@ -268,8 +252,7 @@ export const ECOSYSTEM_PRODUCTS = [
     img480: "/design/preview/product-company-480.webp",
     alt: "Illustration of Company Setup",
     title: "Company Setup",
-    description:
-      "Discuss company formation requirements alongside your payment setup.",
+    description: "Discuss company formation requirements alongside your payment setup.",
     tag: "Formation",
   },
 ];
@@ -313,14 +296,7 @@ export const INDUSTRIES = [
   },
 ];
 
-export const REGIONS = [
-  "Europe",
-  "North America",
-  "LATAM",
-  "Asia",
-  "Africa",
-  "Middle East",
-];
+export const REGIONS = ["Europe", "North America", "LATAM", "Asia", "Africa", "Middle East"];
 
 export const ONBOARDING_STEPS = [
   {
@@ -383,8 +359,6 @@ export const FOOTER_COLUMNS = [
     links: [
       { label: "Dedicated processing", href: "/infrastructure/dedicated-processing/" },
       { label: "Private network", href: "/solutions/private-network/" },
-      { label: "My clusters · Soon", href: "/infrastructure/clusters/" },
-      { label: "Invoicing · Soon", href: "/infrastructure/invoicing/" },
       { label: "Payment methods", href: "/payment-methods/" },
       { label: "API Documentation", href: "/docs/" },
     ],

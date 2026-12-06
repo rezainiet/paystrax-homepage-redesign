@@ -44,13 +44,13 @@ const inter = localFont({
 });
 
 export const metadata: Metadata = {
-  title: `${BRAND.name} — Your payment infrastructure`,
+  title: `${BRAND.name} — High-risk payment acceptance`,
   description:
-    "Explore dedicated processing, payment integrations, Checkout Studio and a connected merchant experience.",
+    "PayStrax helps eligible high-risk businesses accept payments with processing, checkout, and payment methods shaped around their needs.",
   openGraph: {
-    title: `${BRAND.name} — Your payment infrastructure`,
+    title: `${BRAND.name} — High-risk payment acceptance`,
     description:
-      "Explore dedicated processing, payment integrations, Checkout Studio and a connected merchant experience.",
+      "PayStrax helps eligible high-risk businesses accept payments with processing, checkout, and payment methods shaped around their needs.",
     type: "website",
     url: BRAND.canonicalUrl,
   },
@@ -86,26 +86,29 @@ export default function HomePage() {
               <div className="hp-hero-copy">
                 <p className="hp-eyebrow">
                   <span className="hp-dot" aria-hidden="true"></span>
-                  PAYMENT INFRASTRUCTURE
+                  HIGH-RISK PAYMENT ACCEPTANCE
                 </p>
                 <h1>
-                  Every payment.
+                  We accept
                   <br />
-                  <span>Your infrastructure.</span>
+                  <span>high-risk transactions.</span>
                 </h1>
                 <p className="hp-lead">
-                  Connect payment providers, shape your checkout and manage your payments in one
-                  place.
+                  PayStrax helps eligible high-risk businesses accept payments with a setup shaped
+                  around their business model, markets, and processing needs.
                 </p>
                 <div className="hp-cta-row">
-                  <ApplyMerchantButton className="hp-btn hp-btn-primary" label="Get started" />
-                  <a className="hp-btn hp-btn-outline" href="/contact/">
-                    Talk to our team
+                  <ApplyMerchantButton
+                    className="hp-btn hp-btn-primary"
+                    label="Apply as a merchant"
+                  />
+                  <a className="hp-text-link" href="/industries/">
+                    Explore industries <ArrowRight size={14} aria-hidden="true" />
                   </a>
                 </div>
                 <div className="hp-hero-notes">
-                  <span>Online &amp; in person</span>
-                  <span>Built around your business</span>
+                  <span>Eligible businesses</span>
+                  <span>Underwriting applies</span>
                 </div>
               </div>
 
@@ -145,14 +148,20 @@ export default function HomePage() {
               <span className="hp-trusted-label">PAYMENT OPTIONS FOR YOUR CUSTOMERS</span>
               <div className="hp-logos hp-logos-marquee">
                 <div className="hp-logos-track">
-                  {['original', 'duplicate'].map((copy) => (
+                  {["original", "duplicate"].map((copy) => (
                     <div
                       key={copy}
                       className="hp-logos-group"
-                      aria-hidden={copy === 'duplicate' || undefined}
+                      aria-hidden={copy === "duplicate" || undefined}
                     >
                       {PAYMENT_LOGOS.map((l) => (
-                        <img key={l.alt} src={l.src} alt={l.alt} width={l.width} height={l.height} />
+                        <img
+                          key={l.alt}
+                          src={l.src}
+                          alt={l.alt}
+                          width={l.width}
+                          height={l.height}
+                        />
                       ))}
                       <span className="hp-word-badge">SEPA</span>
                       <span className="hp-word-badge">blik</span>
@@ -168,28 +177,20 @@ export default function HomePage() {
         <section className="hp-dark-band">
           <div className="hp-container hp-two-col">
             <div>
-              <p className="hp-eyebrow">DEDICATED PROCESSING</p>
+              <p className="hp-eyebrow">BUILT FOR COMPLEX RISK PROFILES</p>
               <h2>
-                A dedicated foundation
+                Payment acceptance for
                 <br />
-                for your payments.
+                businesses others overlook.
               </h2>
               <p>
-                Bring your markets, payment methods and processing requirements into one considered
-                infrastructure setup.
+                We work with eligible high-risk merchants to shape a processing setup around their
+                business model, operating markets, and transaction profile.
               </p>
               <a className="hp-btn hp-btn-primary" href="/infrastructure/dedicated-processing/">
-                <span>Explore dedicated processing</span>
+                <span>Discuss your processing setup</span>
                 <ArrowRight size={16} aria-hidden="true" />
               </a>
-              <div className="hp-roadmap-pills">
-                <a href="/infrastructure/clusters/">
-                  My clusters <span>Coming soon</span>
-                </a>
-                <a href="/infrastructure/invoicing/">
-                  Invoicing <span>Coming soon</span>
-                </a>
-              </div>
             </div>
             <div className="hp-frame-dark">
               <img
@@ -254,44 +255,35 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 4. Crypto Card Issuing (Concept B Dark Presence + Original Artwork) */}
-        <section className="hp-issuing-dark" id="crypto-card-issuing">
+        {/* 4. High-risk payment acceptance */}
+        <section className="hp-issuing-dark" aria-labelledby="risk-acceptance-title">
           <div className="hp-container hp-two-col">
             <div>
-              <p className="hp-eyebrow">
-                CRYPTO CARD ISSUING <span className="hp-issuing-soon">SOON</span>
-              </p>
-              <h2>
-                Your crypto.
-                <br />A new way to pay.
-              </h2>
+              <p className="hp-eyebrow">A PAYMENT SETUP SHAPED AROUND YOUR RISK</p>
+              <h2 id="risk-acceptance-title">Complex payments need a considered setup.</h2>
               <p className="hp-lead-inv">
-                Meet the next chapter of {BRAND.name}: crypto-funded payment cards, designed to
-                connect your digital assets with everyday spending.
+                We review each eligible business on its own merits, including its model, transaction
+                mix, operating markets, and processing needs.
               </p>
               <div className="hp-benefit-pills">
-                <span>No KYC</span>
-                <span>No spending cap</span>
-                <span>Crypto-funded</span>
+                <span>Business-model review</span>
+                <span>Tailored processing</span>
+                <span>Multiple payment methods</span>
               </div>
               <a className="hp-btn hp-btn-primary" href="/contact/">
-                <span>Ask about early access</span>
+                <span>Talk through your business</span>
                 <ArrowRight size={16} aria-hidden="true" />
               </a>
-              <p className="hp-note-inv">
-                Coming soon. Availability and programme terms will be confirmed at launch.
-              </p>
             </div>
             <figure className="hp-figure-dark">
               <img
-                src="/design/paystracks/crypto-card-clear.png"
+                src="/design/paystracks/high-risk-operations.png"
                 width={1536}
                 height={1024}
                 loading="lazy"
                 decoding="async"
-                alt={`Concept ${BRAND.name} crypto payment card connected to a digital wallet with Bitcoin and Ethereum`}
+                alt="Illustration of a payment operations dashboard with transaction monitoring and identity checks"
               />
-              <figcaption>Concept illustration · Coming soon</figcaption>
             </figure>
           </div>
         </section>
@@ -507,13 +499,13 @@ export default function HomePage() {
             <div>
               <p className="hp-eyebrow">YOUR NEXT CHAPTER</p>
               <h2>
-                Build on better
+                Ready to accept
                 <br />
-                <span>payment infrastructure.</span>
+                <span>high-risk payments?</span>
               </h2>
             </div>
             <div className="hp-cta-row" style={{ marginBottom: 0 }}>
-              <ApplyMerchantButton className="hp-btn hp-btn-primary" label="Get started" />
+              <ApplyMerchantButton className="hp-btn hp-btn-primary" label="Apply as a merchant" />
               <a className="hp-btn hp-btn-outline" href="/contact/">
                 Talk to our team
               </a>

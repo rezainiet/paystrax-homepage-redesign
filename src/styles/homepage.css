@@ -2623,6 +2623,42 @@ a.hp-hero-pill:hover {
   .hp-root .hp-container {
     padding-inline: 18px;
   }
+  .hp-hero {
+    padding-block: 32px 28px;
+  }
+  .hp-hero-grid {
+    gap: 20px;
+  }
+  .hp-hero h1 {
+    margin-bottom: 14px;
+    font-size: clamp(2rem, 8.2vw, 2.5rem);
+    line-height: 1.08;
+  }
+  .hp-hero h1 span {
+    white-space: normal;
+  }
+  .hp-hero .hp-lead {
+    margin-bottom: 18px;
+    font-size: 15px;
+    line-height: 1.52;
+  }
+  .hp-cta-row {
+    align-items: center;
+    gap: 10px;
+  }
+  .hp-hero-notes {
+    gap: 8px 12px;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  .hp-hero-visual > img {
+    aspect-ratio: 1.42 / 1;
+    object-position: center;
+  }
+  .hp-figure-dark img {
+    aspect-ratio: 1.38 / 1;
+    object-position: center;
+  }
   .hp-root .hp-section,
   .hp-root .hp-dark-band,
   .hp-root .hp-issuing-dark,
