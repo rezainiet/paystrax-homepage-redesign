@@ -1,0 +1,17 @@
+.merchant-account .tour-replay,.merchant-account .tour-controls button,.merchant-account .tour-support{cursor:pointer;font:600 14px/1.35 var(--font-brand-body),sans-serif;border-radius:5px;min-height:42px;padding:8px 12px}
+.merchant-account .tour-replay{border:1px solid #a4b3a8;background:#f2f5ef;color:#234737;margin-top:12px}
+.merchant-account [data-tour-target]{scroll-margin-block:18px}
+.merchant-account .tour-highlight{outline:2px solid #245c44;outline-offset:4px;border-radius:8px}
+.merchant-account .tour-card{max-width:560px;margin:14px 0;padding:16px 18px;background:#eff4ed;color:#193d2c;border:1px solid #a5b9a9;border-inline-start:4px solid #315e46;border-radius:5px}
+.merchant-account .tour-meta,.merchant-account .tour-controls{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.merchant-account .tour-meta{font:600 11px/1.5 var(--font-brand-mono),monospace;letter-spacing:.04em}
+.merchant-account .tour-meter{display:flex;gap:4px}.merchant-account .tour-meter i{width:14px;height:3px;background:#c5d4c8}.merchant-account .tour-meter i[data-current=true]{background:#315e46}
+.merchant-account .tour-card h3{font:650 21px/1.24 var(--font-brand-display),sans-serif;letter-spacing:-.03em;margin:10px 0 6px}
+.merchant-account .tour-card p{font-size:14px;color:#354b3e;margin:0}
+.merchant-account .tour-controls{margin-top:12px;justify-content:flex-end;flex-wrap:wrap}.merchant-account .tour-controls button:first-child{margin-right:auto;text-decoration:underline;text-underline-offset:3px}
+.merchant-account .tour-next{background:#214937;color:white}.merchant-account .tour-controls button:disabled{opacity:.5;cursor:default}.merchant-account .tour-support{color:#214937;text-decoration:underline;text-underline-offset:3px;padding-left:0}
+@media(max-width:480px){.merchant-account .tour-card{padding:12px}.merchant-account .tour-controls button{min-height:44px;padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){html:has(.merchant-account){scroll-behavior:auto}}
+
+
+.merchant-account [data-tour-target] + :is(h2, [data-tour-target]) { margin-top: 32px; }

@@ -64,6 +64,16 @@ function proxyToBackend(req, res) {
 
 const server = http.createServer((req, res) => {
   const urlPath = (req.url || "/").split("?")[0];
+  if (urlPath === "/preview" || urlPath.startsWith("/preview/")) {
+    res.writeHead(404);
+    res.end();
+    return;
+  }
+  if (urlPath === "/app" || urlPath === "/app/") {
+    res.writeHead(307, { Location: "/dashboard" });
+    res.end();
+    return;
+  }
   const forceProxy = PROXY_PREFIXES.some((p) => urlPath === p || urlPath.startsWith(p));
   if (forceProxy) {
     return proxyToBackend(req, res);

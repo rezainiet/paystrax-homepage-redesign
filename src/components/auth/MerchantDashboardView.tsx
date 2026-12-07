@@ -11,6 +11,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { BRAND } from "@/config/brand";
+import { BrandWordmark } from "@/components/BrandWordmark";
 import {
   AUTH_CONFIG,
   isBackendConfigured,
@@ -90,7 +91,7 @@ export function MerchantDashboardView() {
 
     if (!backendReady) {
       setActionError(
-        "API key creation requires the Paystrax backend (NEXT_PUBLIC_PAYSTRAX_API_URL) and an explicit admin permission grant."
+        "API key creation requires the PayStrax backend (NEXT_PUBLIC_PAYSTRAX_API_URL) and an explicit admin permission grant."
       );
       return;
     }
@@ -169,8 +170,7 @@ export function MerchantDashboardView() {
               {BRAND.mark}
             </span>
             <span>
-              {BRAND.wordmarkLead}
-              <span className="pa-wordmark-accent">{BRAND.wordmarkAccent}</span>
+              <BrandWordmark />
             </span>
           </a>
           <div className="pa-dash-actions">
@@ -305,7 +305,7 @@ export function MerchantDashboardView() {
             <input
               id="api-key-label"
               type="text"
-              placeholder="Production checkout key"
+              placeholder="Sandbox checkout key"
               value={keyLabel}
               onChange={(e) => setKeyLabel(e.target.value)}
               disabled={!canCreate || creating}

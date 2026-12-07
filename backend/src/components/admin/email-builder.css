@@ -1,0 +1,374 @@
+/* PayStrax Admin Email Templates Builder — Scoped within .cp-ops */
+
+.eb-shell {
+  display: grid;
+  gap: 18px;
+}
+
+.eb-workspace {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.eb-sidebar {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.eb-list {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  max-height: 460px;
+  overflow-y: auto;
+}
+
+.eb-tpl-item {
+  display: grid;
+  gap: 6px;
+  padding: 11px 12px;
+  border: 1px solid var(--ops-rule);
+  border-radius: 6px;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.eb-tpl-item:hover {
+  border-color: #65786d;
+  background: #f7f9f5;
+}
+
+.eb-tpl-item.is-selected {
+  border-color: var(--ops-green);
+  background: #edf4ee;
+  box-shadow: inset 3px 0 0 var(--ops-green);
+}
+
+.eb-tpl-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.eb-tpl-head strong {
+  font-size: 13px;
+  color: var(--ops-ink);
+  overflow-wrap: anywhere;
+}
+
+.eb-tpl-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--ops-sub);
+}
+
+.eb-editor-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.95fr);
+  gap: 18px;
+  align-items: start;
+  min-width: 0;
+}
+
+.eb-composer {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.eb-block-palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 12px 16px;
+  background: #f4f6f0;
+  border-bottom: 1px solid var(--ops-rule);
+}
+
+.eb-palette-btn {
+  min-height: 32px !important;
+  padding: 5px 10px !important;
+  font-size: 12px !important;
+  cursor: grab !important;
+}
+
+.eb-palette-btn:active {
+  cursor: grabbing !important;
+}
+
+.eb-canvas {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+  min-height: 180px;
+  background: #f9faf6;
+}
+
+.eb-canvas.is-drop-active {
+  background: #ebf3ec;
+  outline: 2px dashed var(--ops-green);
+  outline-offset: -4px;
+}
+
+.eb-block-card {
+  border: 1px solid var(--ops-rule);
+  border-radius: 6px;
+  background: #fff;
+  overflow: hidden;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.eb-block-card.is-selected {
+  border-color: var(--ops-green);
+  box-shadow: 0 0 0 1px var(--ops-green);
+}
+
+.eb-block-card.is-drag-over {
+  box-shadow: inset 0 3px 0 var(--ops-accent);
+  border-color: var(--ops-accent);
+}
+
+.eb-block-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background: #f3f4ee;
+  border-bottom: 1px solid var(--ops-rule);
+  cursor: grab;
+}
+
+.eb-block-bar strong {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ops-ink);
+}
+
+.eb-block-summary {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--ops-sub);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.eb-block-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.cp-ops .eb-block-controls button {
+  min-height: 28px;
+  min-width: 28px;
+  padding: 3px 7px;
+  font-size: 11px;
+}
+
+.eb-block-body {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+}
+
+.eb-placeholder-box {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+  background: #fafaf6;
+  border-top: 1px solid var(--ops-rule);
+}
+
+.eb-placeholder-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  max-height: 185px;
+  overflow-y: auto;
+  padding: 2px 0;
+}
+
+.cp-ops button.eb-var-chip {
+  min-height: 30px;
+  padding: 4px 9px;
+  font-size: 11.5px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #b8c4b9;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: grab;
+}
+
+.cp-ops button.eb-var-chip:hover:not(:disabled) {
+  border-color: var(--ops-green);
+  background: #e9f2ea;
+}
+
+.cp-ops button.eb-var-chip.is-restricted {
+  background: #fcf4f1;
+  border-color: #ddb8ab;
+  color: #7c3525;
+}
+
+.eb-var-code {
+  font-family: var(--font-brand-mono), ui-monospace, monospace;
+  font-size: 10.5px;
+  color: var(--ops-green);
+  background: #ecf2eb;
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+.eb-var-chip.is-restricted .eb-var-code {
+  color: #7c3525;
+  background: #f5dfd7;
+}
+
+.eb-preview-pane {
+  position: sticky;
+  top: 16px;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.eb-preview-stage {
+  background: #dfe2d9;
+  padding: 14px;
+  display: flex;
+  justify-content: center;
+  min-height: 520px;
+}
+
+.eb-preview-frame {
+  width: 100%;
+  max-width: 620px;
+  min-height: 540px;
+  border: 1px solid var(--ops-rule);
+  border-radius: 8px;
+  background: #fff;
+  transition: max-width 180ms ease;
+}
+
+.eb-preview-frame.is-mobile {
+  max-width: 375px;
+  border-width: 6px;
+  border-color: #24302a;
+  border-radius: 20px;
+}
+
+.eb-preview-text {
+  width: 100%;
+  margin: 0;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid var(--ops-rule);
+  border-radius: 6px;
+  font: 12.5px/1.6 var(--font-brand-mono), ui-monospace, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--ops-ink);
+  max-height: 540px;
+  overflow-y: auto;
+}
+
+.eb-preview-meta {
+  display: grid;
+  gap: 4px;
+  padding: 10px 16px;
+  background: #f7f8f3;
+  border-bottom: 1px solid var(--ops-rule);
+  font-size: 12px;
+}
+
+.eb-preview-meta strong {
+  color: var(--ops-ink);
+}
+
+.eb-preview-meta span {
+  color: var(--ops-sub);
+}
+
+.eb-validation-box {
+  margin: 12px 16px;
+  padding: 10px 12px;
+  border-radius: 5px;
+  font-size: 12.5px;
+  display: grid;
+  gap: 5px;
+}
+
+.eb-validation-box.is-err {
+  background: #fbe9e2;
+  border: 1px solid #e3b7a7;
+  color: #7e2a1e;
+}
+
+.eb-validation-box.is-ok {
+  background: #e7f2e3;
+  border: 1px solid #b9d3b4;
+  color: #1f472d;
+}
+
+.eb-validation-box ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.eb-badge-warn {
+  color: #843b1e;
+  background: #f9ebe2;
+  border: 1px solid #e2baa6;
+}
+
+.eb-badge-pub {
+  color: #1a472a;
+  background: #e1f1e3;
+  border: 1px solid #b2d3b7;
+}
+
+@media (max-width: 1280px) {
+  .eb-editor-grid {
+    grid-template-columns: 1fr;
+  }
+  .eb-preview-pane {
+    position: static;
+  }
+}
+
+@media (max-width: 960px) {
+  .eb-workspace {
+    grid-template-columns: 1fr;
+  }
+  .eb-list {
+    max-height: 240px;
+  }
+}
+
+@media (max-width: 640px) {
+  .eb-preview-stage {
+    padding: 8px;
+    min-height: 400px;
+  }
+  .eb-block-bar {
+    flex-wrap: wrap;
+  }
+  .eb-block-summary {
+    flex-basis: 100%;
+    order: 3;
+  }
+}

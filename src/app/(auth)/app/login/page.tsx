@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function LoginPage() {
-  return <PaystraxAuthView initialMode="login" />;
+  return <PaystraxAuthView />;
 }

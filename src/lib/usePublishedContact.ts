@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { BRAND } from "@/config/brand";
 
 export interface PublishedContact {
   telegramUrl: string;
@@ -11,7 +12,7 @@ export interface PublishedContact {
 }
 
 const EMPTY_CONTACT: PublishedContact = {
-  telegramUrl: "",
+  telegramUrl: BRAND.telegramUrl,
   contactEmail: "",
   supportEmail: "",
   supportPhone: "",
@@ -32,7 +33,7 @@ export function usePublishedContact(): PublishedContact {
       .then((data) => {
         if (cancelled || !data) return;
         setContact({
-          telegramUrl: typeof data.contactUrl === "string" ? data.contactUrl : "",
+          telegramUrl: (typeof data.contactUrl === "string" && data.contactUrl.trim()) || BRAND.telegramUrl,
           contactEmail: typeof data.contactEmail === "string" ? data.contactEmail : "",
           supportEmail: typeof data.supportEmail === "string" ? data.supportEmail : "",
           supportPhone: typeof data.supportPhone === "string" ? data.supportPhone : "",

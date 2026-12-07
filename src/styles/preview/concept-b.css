@@ -101,7 +101,7 @@
   color: #fff;
   white-space: nowrap;
 }
-.cb-wordmark > span:last-child {
+.cb-wordmark .wordmark-accent {
   color: var(--cb-signal);
 }
 .cb-brand-symbol {

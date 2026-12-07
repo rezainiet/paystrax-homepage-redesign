@@ -1,4 +1,4 @@
-/* Paystrax Auth & Merchant Dashboard Styles (Scoped to .pa-shell) */
+/* PayStrax Auth & Merchant Dashboard Styles (Scoped to .pa-shell) */
 .pa-shell {
   --pa-canvas: #f8fafc;
   --pa-surface: #fff;
@@ -61,7 +61,7 @@
   color: var(--pa-ink);
 }
 
-.pa-wordmark-accent {
+.pa-wordmark .wordmark-accent {
   color: var(--pa-blue);
 }
 
@@ -148,6 +148,10 @@
 }
 
 .pa-tab {
+  display: grid;
+  place-items: center;
+  min-height: 40px;
+  text-align: center;
   border: 0;
   background: transparent;
   color: var(--pa-muted);
@@ -163,7 +167,7 @@
     box-shadow 0.15s ease;
 }
 
-.pa-tab[aria-selected="true"] {
+.pa-tab[aria-current="page"] {
   background: var(--pa-surface);
   color: var(--pa-ink);
   box-shadow: 0 1px 2px rgb(7 23 44 / 6%);
@@ -222,6 +226,69 @@
   margin-top: 20px;
   display: grid;
   gap: 16px;
+}
+
+.pa-application-group {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 10px 12px 12px;
+  border: 1px solid var(--pa-border);
+  border-radius: 10px;
+}
+
+.pa-application-group legend {
+  margin: 0;
+  padding-inline: 4px;
+}
+
+.pa-application-hint {
+  margin: 0;
+  font-size: 13px;
+  color: var(--pa-muted);
+  line-height: 1.5;
+}
+
+.pa-password-hint {
+  margin-top: -10px;
+}
+
+.pa-region-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pa-region-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: var(--pa-tint);
+  font-size: 13px;
+}
+
+.pa-region-option input {
+  accent-color: var(--pa-blue);
+}
+
+.pa-application-notes {
+  min-height: 88px;
+  padding-block: 11px;
+  resize: vertical;
+}
+
+.pa-textarea-wrap .pa-input-icon {
+  top: 14px;
+  transform: none;
+}
+
+@media (max-width: 640px) {
+  .pa-auth-page .pa-input {
+    font-size: 16px;
+  }
 }
 
 .pa-field-head {

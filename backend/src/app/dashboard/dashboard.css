@@ -1,0 +1,90 @@
+.paystrax.merchant-workspace {
+  --background: #f7f8fa;
+  --foreground: #192432;
+  --card: #fff;
+  --card-foreground: #192432;
+  --popover: #fff;
+  --popover-foreground: #192432;
+  --primary: #263c55;
+  --primary-foreground: #fff;
+  --secondary: #eef1f5;
+  --secondary-foreground: #253549;
+  --muted: #eef1f5;
+  --muted-foreground: #536273;
+  --accent: #eaf0f6;
+  --accent-foreground: #243d58;
+  --border: #dce2ea;
+  --input: #dce2ea;
+  --ring: #496787;
+  --radius: 0.625rem;
+}
+
+.merchant-workspace .merchant-sidebar {
+  background: var(--card);
+}
+
+.merchant-workspace .merchant-nav-link[aria-current="page"] {
+  background: var(--accent);
+  color: var(--accent-foreground);
+  font-weight: 600;
+}
+
+.merchant-workspace .merchant-nav-link:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.merchant-workspace .merchant-page-title {
+  overflow-wrap: anywhere;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.merchant-workspace .merchant-summary-card {
+  font-variant-numeric: tabular-nums;
+}
+
+.merchant-workspace .merchant-summary-card-featured {
+  background: #edf2f7;
+}
+
+.merchant-workspace .merchant-section-tab[aria-selected="true"] {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.merchant-workspace .merchant-section-tab:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+  box-shadow: none;
+}
+
+.merchant-workspace .merchant-tabs-scroll {
+  scroll-padding-inline: 28px;
+  scrollbar-width: none;
+}
+.merchant-workspace .merchant-tabs-scroll::-webkit-scrollbar {
+  display: none;
+}
+.merchant-workspace .merchant-tabs-fade-left {
+  background: linear-gradient(90deg, var(--background) 35%, transparent);
+}
+.merchant-workspace .merchant-tabs-fade-right {
+  background: linear-gradient(270deg, var(--background) 35%, transparent);
+}
+
+.merchant-workspace .merchant-brand-mark {
+  display: grid;
+  width: 1.625rem;
+  height: 1.625rem;
+  flex: none;
+  place-items: center;
+  border-radius: 0.45rem;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 0.875rem;
+  font-weight: 700;
+}

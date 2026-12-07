@@ -1,0 +1,140 @@
+@import "tailwindcss";
+@import "./paystrax.css";
+
+:root {
+  /* Precision Achromatic Canvas (Mercury / Stripe / Linear paradigm) */
+  --cp-canvas: #ffffff;
+  --cp-sidebar: #f7f8f9;
+  --cp-subtle: #f4f5f7;
+  --cp-hover: #eff1f4;
+  --cp-code-bg: #0d1117;
+  --cp-code-fg: #e6edf3;
+
+  /* Hairline Borders */
+  --cp-border: #e6e8ec;
+  --cp-border-subtle: #eff1f4;
+  --cp-border-strong: #cfd4dc;
+  --cp-border-control: #9aa2ae;
+
+  /* Ink Hierarchy */
+  --cp-ink: #0c1116;
+  --cp-ink-secondary: #4e5764;
+  --cp-ink-muted: #7f8895;
+
+  /* Surgical Brand Accent (Deep Prussian Teal — zero generic AI purple/royal blue) */
+  --cp-brand: #0a586b;
+  --cp-brand-hover: #074453;
+  --cp-brand-soft: #eef6f8;
+  --cp-brand-border: #c1dce3;
+
+  /* Semantic Financial States */
+  --cp-success: #0e7a48;
+  --cp-success-dot: #109457;
+  --cp-success-soft: #edf8f2;
+
+  --cp-warning: #9a5504;
+  --cp-warning-dot: #d97706;
+  --cp-warning-soft: #fef6e7;
+
+  --cp-danger: #b42318;
+  --cp-danger-dot: #dc2626;
+  --cp-danger-soft: #fef2f2;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-brand-display), var(--font-brand-body), ui-sans-serif, sans-serif;
+  --font-editorial: var(--font-brand-body), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-plex-mono: var(--font-brand-mono), var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+.hp-shell {
+  font-family: var(--font-editorial);
+}
+
+.hp-display {
+  font-family: var(--font-display);
+}
+
+.hp-mono {
+  font-family: var(--font-plex-mono);
+}
+
+/* Editorial warm-paper subtle tactile grain pattern (pure CSS, zero external image) */
+.editorial-paper-stage {
+  background-color: #efece4;
+  background-image: radial-gradient(rgba(17, 17, 16, 0.045) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: var(--cp-canvas);
+  color: var(--cp-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.studio-dot-grid {
+  background-color: #f7f8f9;
+  background-image: radial-gradient(#d5dae2 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d5dae2;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #adb5c2;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cp-brand);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.hp-shell[data-buttons="Outline"] [data-primary-cta] {
+  background: var(--brand-surface);
+  border: 1px solid var(--brand-primary);
+  color: var(--brand-text);
+}
+.hp-shell [hidden] { display: none !important; }
+.hp-shell :focus-visible { outline: 3px solid var(--brand-accent); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.hp-shell) { scroll-behavior: smooth; }
+}
+.hp-shell h1, .hp-shell h2, .hp-shell footer { overflow-wrap: anywhere; }

@@ -109,7 +109,7 @@
   color: var(--ca-ink);
   white-space: nowrap;
 }
-.ca-wordmark > span:last-child {
+.ca-wordmark .wordmark-accent {
   color: var(--ca-blue);
 }
 
@@ -856,7 +856,7 @@
 .ca-footer .ca-wordmark {
   color: #fff;
 }
-.ca-footer .ca-wordmark > span:last-child {
+.ca-footer .ca-wordmark .wordmark-accent {
   color: #93c5fd;
 }
 .ca-footer-top {

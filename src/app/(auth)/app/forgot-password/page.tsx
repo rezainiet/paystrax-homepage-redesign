@@ -53,7 +53,7 @@ export default function ForgotPasswordPage() {
         `If ${trimmed} is registered with ${BRAND.name}, check your inbox and spam folder for the reset link.`
       );
     } catch {
-      setError("Unable to reach the Paystrax authentication server.");
+      setError("Unable to reach the PayStrax authentication server.");
     } finally {
       setLoading(false);
     }

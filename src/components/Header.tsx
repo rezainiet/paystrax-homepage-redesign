@@ -2,6 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePublishedContact } from "@/lib/usePublishedContact";
+import { BrandWordmark } from "@/components/BrandWordmark";
+import { BRAND } from "@/config/brand";
+import { AUTH_CONFIG } from "@/config/auth";
 
 export function Header() {
   const headerRef = useRef<HTMLElement>(null);
@@ -78,8 +81,8 @@ export function Header() {
   return (
     <header className="site-header" ref={headerRef}>
       <div className="nav-wrap">
-        <a className="wordmark" href="/" aria-label="Paystrax home">
-          <span className="brand-symbol">C</span>CIRCUS<span>PAY</span>
+        <a className="wordmark" href="/" aria-label={`${BRAND.name} home`}>
+          <span className="brand-symbol" aria-hidden="true">{BRAND.mark}</span><BrandWordmark />
         </a>
         <button
           ref={toggleRef}
@@ -220,7 +223,7 @@ export function Header() {
                 FAQ<span>↗</span>
               </a>
               <a href="/about/">
-                About Paystrax<span>↗</span>
+                About PayStrax<span>↗</span>
               </a>
             </div>
           </details>
@@ -243,7 +246,7 @@ export function Header() {
               </span>
             )}
             <a href="/app/login/">Log in</a>
-            <a className="button primary small" href="/?apply=1">
+            <a className="button primary small" href={AUTH_CONFIG.applyPath}>
               Apply as a merchant ↗
             </a>
           </div>

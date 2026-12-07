@@ -8,7 +8,7 @@ POST`/webhooks.php`
 
 Terminal
 ```
-curl "https://circus-pay.com/api/webhooks.php" \
+curl "https://pay-strax.com/api/webhooks.php" \
   -H "Authorization: Bearer $CIRCUSPAY_SECRET_KEY" \
   -H "Content-Type: application/json" \
   --data '{
@@ -24,7 +24,7 @@ curl "https://circus-pay.com/api/webhooks.php" \
 
 JavaScript
 ```
-const response = await fetch("https://circus-pay.com/api/webhooks.php", {
+const response = await fetch("https://pay-strax.com/api/webhooks.php", {
   method: "POST",
   headers: {
     Authorization: `Bearer ${process.env.CIRCUSPAY_SECRET_KEY}`,
@@ -50,7 +50,7 @@ console.log(result);
 PHP
 ```
 <?php
-$ch = curl_init("https://circus-pay.com/api/webhooks.php");
+$ch = curl_init("https://pay-strax.com/api/webhooks.php");
 curl_setopt_array($ch, [
   CURLOPT_RETURNTRANSFER => true,
   CURLOPT_TIMEOUT => 20,
@@ -84,7 +84,7 @@ Python
 import os, requests
 
 response = requests.post(
-    "https://circus-pay.com/api/webhooks.php",
+    "https://pay-strax.com/api/webhooks.php",
     headers={"Authorization": "Bearer " + os.environ["CIRCUSPAY_SECRET_KEY"]},
     json={'url': 'https://example.com/webhooks/circuspay', 'events': ['payment.succeeded', 'payment.failed', 'payment.refunded'], 'description': 'Boutique principale'},
     timeout=20,
@@ -146,7 +146,7 @@ POST`/webhooks.php?action=test`
 
 Terminal
 ```
-curl "https://circus-pay.com/api/webhooks.php?action=test" \
+curl "https://pay-strax.com/api/webhooks.php?action=test" \
   -H "Authorization: Bearer $CIRCUSPAY_SECRET_KEY" \
   -H "Content-Type: application/json" \
   --data '{
@@ -156,7 +156,7 @@ curl "https://circus-pay.com/api/webhooks.php?action=test" \
 
 JavaScript
 ```
-const response = await fetch("https://circus-pay.com/api/webhooks.php?action=test", {
+const response = await fetch("https://pay-strax.com/api/webhooks.php?action=test", {
   method: "POST",
   headers: {
     Authorization: `Bearer ${process.env.CIRCUSPAY_SECRET_KEY}`,
@@ -176,7 +176,7 @@ console.log(result);
 PHP
 ```
 <?php
-$ch = curl_init("https://circus-pay.com/api/webhooks.php?action=test");
+$ch = curl_init("https://pay-strax.com/api/webhooks.php?action=test");
 curl_setopt_array($ch, [
   CURLOPT_RETURNTRANSFER => true,
   CURLOPT_TIMEOUT => 20,
@@ -204,7 +204,7 @@ Python
 import os, requests
 
 response = requests.post(
-    "https://circus-pay.com/api/webhooks.php?action=test",
+    "https://pay-strax.com/api/webhooks.php?action=test",
     headers={"Authorization": "Bearer " + os.environ["CIRCUSPAY_SECRET_KEY"]},
     json={'id': 123},
     timeout=20,
@@ -222,13 +222,13 @@ GET`/webhooks.php?id=123&logs=1`
 
 Terminal
 ```
-curl "https://circus-pay.com/api/webhooks.php?id=123&logs=1" \
+curl "https://pay-strax.com/api/webhooks.php?id=123&logs=1" \
   -H "Authorization: Bearer $CIRCUSPAY_SECRET_KEY"
 ```
 
 JavaScript
 ```
-const response = await fetch("https://circus-pay.com/api/webhooks.php?id=123&logs=1", {
+const response = await fetch("https://pay-strax.com/api/webhooks.php?id=123&logs=1", {
   method: "GET",
   headers: {
     Authorization: `Bearer ${process.env.CIRCUSPAY_SECRET_KEY}`
@@ -244,7 +244,7 @@ console.log(result);
 PHP
 ```
 <?php
-$ch = curl_init("https://circus-pay.com/api/webhooks.php?id=123&logs=1");
+$ch = curl_init("https://pay-strax.com/api/webhooks.php?id=123&logs=1");
 curl_setopt_array($ch, [
   CURLOPT_RETURNTRANSFER => true,
   CURLOPT_TIMEOUT => 20,
@@ -268,7 +268,7 @@ Python
 import os, requests
 
 response = requests.get(
-    "https://circus-pay.com/api/webhooks.php?id=123&logs=1",
+    "https://pay-strax.com/api/webhooks.php?id=123&logs=1",
     headers={"Authorization": "Bearer " + os.environ["CIRCUSPAY_SECRET_KEY"]},
     timeout=20,
 )

@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { ArrowRight } from "lucide-react";
-import { MerchantApplicationModal } from "./MerchantApplicationModal";
+import { AUTH_CONFIG } from "@/config/auth";
 
-export function ApplyMerchantButton({
+export function ApplyMerchantLink({
   className = "hp-btn hp-btn-primary",
   label = "Apply as a merchant",
 }: {
@@ -12,32 +12,21 @@ export function ApplyMerchantButton({
   label?: string;
 }) {
   return (
-    <button
-      type="button"
+    <a
+      href={AUTH_CONFIG.applyPath}
       className={className}
-      onClick={() => window.dispatchEvent(new CustomEvent("paystrax:open-apply"))}
     >
       <span>{label}</span>
       <ArrowRight size={16} aria-hidden="true" />
-    </button>
+    </a>
   );
 }
 
-export function HomepageApplyHost() {
-  const [open, setOpen] = useState(false);
-
+export function LegacyApplyRedirect() {
   useEffect(() => {
-    let raf = 0;
     if (new URLSearchParams(window.location.search).get("apply") === "1") {
-      raf = window.requestAnimationFrame(() => setOpen(true));
+      window.location.replace(AUTH_CONFIG.applyPath);
     }
-    const onOpen = () => setOpen(true);
-    window.addEventListener("paystrax:open-apply", onOpen);
-    return () => {
-      if (raf) window.cancelAnimationFrame(raf);
-      window.removeEventListener("paystrax:open-apply", onOpen);
-    };
   }, []);
-
-  return <MerchantApplicationModal open={open} onClose={() => setOpen(false)} />;
+  return null;
 }

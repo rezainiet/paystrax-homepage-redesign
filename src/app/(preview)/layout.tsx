@@ -9,7 +9,7 @@ const inter = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Paystrax — Design Exploration Preview",
+  title: "PayStrax — Design Exploration Preview",
   robots: { index: false, follow: false },
 };
 

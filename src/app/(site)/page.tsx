@@ -25,7 +25,7 @@ import "@/styles/homepage.css";
 import { BRAND } from "@/config/brand";
 import { PreviewHeader } from "@/components/preview/PreviewHeader";
 import { PreviewFooter } from "@/components/preview/PreviewFooter";
-import { ApplyMerchantButton, HomepageApplyHost } from "@/components/HomepageApplyHost";
+import { ApplyMerchantLink, LegacyApplyRedirect } from "@/components/HomepageApplyHost";
 import {
   CRYPTO_LOGOS,
   ECOSYSTEM_PRODUCTS,
@@ -58,11 +58,20 @@ export const metadata: Metadata = {
 
 const ECO_ICONS = [Building2, Webhook, Palette, Coins, ShieldCheck, Briefcase];
 
+function homepageArtwork(name: string, sizes = "(max-width: 767px) 94vw, 650px") {
+  const base = "/design/paystracks/" + name;
+  return {
+    src: base + "-960.webp",
+    srcSet: [480, 960, 1440].map((width) => base + "-" + width + ".webp " + width + "w").join(", "),
+    sizes,
+  };
+}
+
 const ECO_IMAGES = [
   { src: "/design/paystracks/product-accounts-800.webp" },
-  { src: "/design/paystracks/hero-commerce-clear.png" },
-  { src: "/design/paystracks/checkout-studio-clear.png" },
-  { src: "/design/paystracks/crypto-card-clear.png" },
+  homepageArtwork("hero-commerce-clear", "(max-width: 640px) 100px, 420px"),
+  homepageArtwork("checkout-studio-clear", "(max-width: 640px) 100px, 420px"),
+  homepageArtwork("crypto-card-clear", "(max-width: 640px) 100px, 420px"),
   { src: "/design/paystracks/product-kyc-800.webp" },
   { src: "/design/paystracks/product-company-800.webp" },
 ];
@@ -76,10 +85,10 @@ export default function HomePage() {
       <a className="hp-skip" href="#main-content">
         Skip to content
       </a>
-      <PreviewHeader prefix="ca" homeHref="/" showDescriptions={true} useApplyModal={true} />
+      <PreviewHeader prefix="ca" homeHref="/" showDescriptions={true} />
 
       <main id="main-content">
-        {/* 1. Hero (Original Paystrax Artwork + Anchored Callouts) */}
+        {/* 1. Hero (Original PayStrax Artwork + Anchored Callouts) */}
         <section className="hp-hero">
           <div className="hp-container">
             <div className="hp-hero-grid">
@@ -98,7 +107,7 @@ export default function HomePage() {
                   around their business model, markets, and processing needs.
                 </p>
                 <div className="hp-cta-row">
-                  <ApplyMerchantButton
+                  <ApplyMerchantLink
                     className="hp-btn hp-btn-primary"
                     label="Apply as a merchant"
                   />
@@ -114,7 +123,7 @@ export default function HomePage() {
 
               <div className="hp-hero-visual">
                 <img
-                  src="/design/paystracks/hero-commerce-clear.png"
+                  {...homepageArtwork("hero-commerce-clear")}
                   width={1536}
                   height={1024}
                   alt={`Illustration showing a ${BRAND.name} checkout connected to payment routing`}
@@ -194,7 +203,7 @@ export default function HomePage() {
             </div>
             <div className="hp-frame-dark">
               <img
-                src="/design/paystracks/dedicated-processing-clear.png"
+                {...homepageArtwork("dedicated-processing-clear")}
                 width={1536}
                 height={1024}
                 loading="lazy"
@@ -224,12 +233,12 @@ export default function HomePage() {
             <div className="hp-ecosystem-grid">
               {ECOSYSTEM_PRODUCTS.map((item, idx) => {
                 const Icon = ECO_ICONS[idx] || Building2;
-                const imgSrc = ECO_IMAGES[idx]?.src || item.img;
+                const image = ECO_IMAGES[idx] || { src: item.img };
                 return (
                   <a className="hp-eco-card" href={item.href} key={item.title}>
                     <div className="hp-eco-media">
                       <img
-                        src={imgSrc}
+                        {...image}
                         width={800}
                         height={500}
                         loading="lazy"
@@ -277,7 +286,7 @@ export default function HomePage() {
             </div>
             <figure className="hp-figure-dark">
               <img
-                src="/design/paystracks/high-risk-operations.png"
+                {...homepageArtwork("high-risk-operations")}
                 width={1536}
                 height={1024}
                 loading="lazy"
@@ -308,7 +317,7 @@ export default function HomePage() {
               </a>
             </div>
             <img
-              src="/design/paystracks/checkout-studio-clear.png"
+              {...homepageArtwork("checkout-studio-clear")}
               width={1536}
               height={1024}
               loading="lazy"
@@ -323,7 +332,7 @@ export default function HomePage() {
           <div className="hp-container">
             <div className="hp-tap-card">
               <img
-                src="/design/paystracks/tap-to-pay-clear.png"
+                {...homepageArtwork("tap-to-pay-clear")}
                 width={1536}
                 height={1024}
                 loading="lazy"
@@ -505,7 +514,7 @@ export default function HomePage() {
               </h2>
             </div>
             <div className="hp-cta-row" style={{ marginBottom: 0 }}>
-              <ApplyMerchantButton className="hp-btn hp-btn-primary" label="Apply as a merchant" />
+              <ApplyMerchantLink className="hp-btn hp-btn-primary" label="Apply as a merchant" />
               <a className="hp-btn hp-btn-outline" href="/contact/">
                 Talk to our team
               </a>
@@ -515,7 +524,7 @@ export default function HomePage() {
       </main>
 
       <PreviewFooter prefix="ca" homeHref="/" />
-      <HomepageApplyHost />
+      <LegacyApplyRedirect />
     </div>
   );
 }

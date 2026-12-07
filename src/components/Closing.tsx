@@ -11,7 +11,7 @@ export function Closing() {
           </h2>
         </div>
         <div className="button-row">
-          <a className="button primary" href="/app/login/">
+          <a className="button primary" href="/app/apply/">
             Get started <span>↗</span>
           </a>
           <a className="button outline" href="/contact/">

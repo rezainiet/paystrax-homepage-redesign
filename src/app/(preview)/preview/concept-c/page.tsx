@@ -13,7 +13,7 @@ import {
 } from "@/data/homepage";
 
 export const metadata: Metadata = {
-  title: "Paystrax — Concept C: Modern Minimal Fintech",
+  title: "PayStrax — Concept C: Modern Minimal Fintech",
   description:
     "Explore dedicated processing, payment integrations, Checkout Studio and a connected merchant experience.",
 };
@@ -42,7 +42,7 @@ export default function ConceptCPage() {
                 payments in one place.
               </p>
               <div className="cc-cta-row">
-                <a className="cc-btn cc-btn-primary" href="/app/login/">
+                <a className="cc-btn cc-btn-primary" href="/app/apply/">
                   Get started →
                 </a>
                 <a className="cc-btn cc-btn-outline" href="/contact/">
@@ -63,7 +63,7 @@ export default function ConceptCPage() {
                 sizes="(max-width: 768px) 100vw, 920px"
                 width={800}
                 height={533}
-                alt="Illustrative Paystrax dashboard with payment methods and transaction tracking"
+                alt="Illustrative PayStrax dashboard with payment methods and transaction tracking"
                 fetchPriority="high"
                 decoding="sync"
               />
@@ -171,7 +171,7 @@ export default function ConceptCPage() {
                 <br />A new way to pay.
               </h2>
               <p className="cc-body">
-                Meet the next chapter of Paystrax: crypto-funded payment cards,
+                Meet the next chapter of PayStrax: crypto-funded payment cards,
                 designed to connect your digital assets with everyday spending.
               </p>
               <div className="cc-pills">
@@ -199,7 +199,7 @@ export default function ConceptCPage() {
               height={533}
               loading="lazy"
               decoding="async"
-              alt="Concept Paystrax crypto payment card connected to a digital wallet with Bitcoin and Ethereum"
+              alt="Concept PayStrax crypto payment card connected to a digital wallet with Bitcoin and Ethereum"
             />
           </div>
         </section>
@@ -434,7 +434,7 @@ export default function ConceptCPage() {
               </h2>
             </div>
             <div className="cc-cta-row" style={{ marginBottom: 0 }}>
-              <a className="cc-btn cc-btn-primary" href="/app/login/">
+              <a className="cc-btn cc-btn-primary" href="/app/apply/">
                 Get started →
               </a>
               <a className="cc-btn cc-btn-outline" href="/contact/">

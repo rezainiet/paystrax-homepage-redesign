@@ -25,7 +25,7 @@ export default function PreviewComparisonPage() {
     <div className="cmp-shell">
       <header className="cmp-bar">
         <div className="cmp-title">
-          <span>Paystrax Design Exploration</span>
+          <span>PayStrax Design Exploration</span>
           <span className="cmp-badge">Private Preview</span>
         </div>
 

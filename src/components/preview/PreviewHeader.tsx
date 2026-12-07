@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import { BRAND } from "@/config/brand";
+import { AUTH_CONFIG } from "@/config/auth";
+import { BrandWordmark } from "@/components/BrandWordmark";
 import { NAV_GROUPS } from "@/data/homepage";
 import { usePublishedContact } from "@/lib/usePublishedContact";
 
@@ -10,12 +12,10 @@ export function PreviewHeader({
   prefix,
   homeHref,
   showDescriptions = true,
-  useApplyModal = false,
 }: {
   prefix: "ca" | "cb" | "cc";
   homeHref: string;
   showDescriptions?: boolean;
-  useApplyModal?: boolean;
 }) {
   const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -72,12 +72,11 @@ export function PreviewHeader({
   return (
     <header className={`${prefix}-header`} ref={headerRef}>
       <div className={`${prefix}-nav-wrap`}>
-        <a className={`${prefix}-wordmark`} href={homeHref}>
+        <a className={`${prefix}-wordmark`} href={homeHref} aria-label={`${BRAND.name} home`}>
           <span className={`${prefix}-brand-symbol`} aria-hidden="true">
             {BRAND.mark}
           </span>
-          {BRAND.wordmarkLead}
-          <span>{BRAND.wordmarkAccent}</span>
+          <BrandWordmark />
         </a>
 
         <button
@@ -150,21 +149,10 @@ export function PreviewHeader({
             <a className={`${prefix}-nav-login`} href="/app/login/">
               Log in
             </a>
-            {useApplyModal ? (
-              <button
-                type="button"
-                className={`${prefix}-btn ${prefix}-btn-primary ${prefix}-btn-sm`}
-                onClick={() => window.dispatchEvent(new CustomEvent("paystrax:open-apply"))}
-              >
-                <span>Apply as a merchant</span>
-                <ArrowRight size={14} aria-hidden="true" />
-              </button>
-            ) : (
-              <a className={`${prefix}-btn ${prefix}-btn-primary ${prefix}-btn-sm`} href="/?apply=1">
-                <span>Apply as a merchant</span>
-                <ArrowRight size={14} aria-hidden="true" />
-              </a>
-            )}
+            <a className={`${prefix}-btn ${prefix}-btn-primary ${prefix}-btn-sm`} href={AUTH_CONFIG.applyPath}>
+              <span>Apply as a merchant</span>
+              <ArrowRight size={14} aria-hidden="true" />
+            </a>
           </div>
         </nav>
       </div>

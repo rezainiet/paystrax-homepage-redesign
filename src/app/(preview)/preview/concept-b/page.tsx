@@ -13,7 +13,7 @@ import {
 } from "@/data/homepage";
 
 export const metadata: Metadata = {
-  title: "Paystrax — Concept B: Premium Financial Infrastructure",
+  title: "PayStrax — Concept B: Premium Financial Infrastructure",
   description:
     "Explore dedicated processing, payment integrations, Checkout Studio and a connected merchant experience.",
 };
@@ -43,7 +43,7 @@ export default function ConceptBPage() {
                   payments in one place.
                 </p>
                 <div className="cb-cta-row">
-                  <a className="cb-btn cb-btn-primary" href="/app/login/">
+                  <a className="cb-btn cb-btn-primary" href="/app/apply/">
                     Get started →
                   </a>
                   <a className="cb-btn cb-btn-outline-dark" href="/contact/">
@@ -63,7 +63,7 @@ export default function ConceptBPage() {
                   sizes="(max-width: 768px) 100vw, 600px"
                   width={800}
                   height={533}
-                  alt="Illustrative Paystrax dashboard with payment methods and transaction tracking"
+                  alt="Illustrative PayStrax dashboard with payment methods and transaction tracking"
                   fetchPriority="high"
                   decoding="sync"
                 />
@@ -186,7 +186,7 @@ export default function ConceptBPage() {
                 <br />A new way to pay.
               </h2>
               <p>
-                Meet the next chapter of Paystrax: crypto-funded payment cards,
+                Meet the next chapter of PayStrax: crypto-funded payment cards,
                 designed to connect your digital assets with everyday spending.
               </p>
               <div className="cb-pills">
@@ -208,7 +208,7 @@ export default function ConceptBPage() {
               height={533}
               loading="lazy"
               decoding="async"
-              alt="Concept Paystrax crypto payment card connected to a digital wallet with Bitcoin and Ethereum"
+              alt="Concept PayStrax crypto payment card connected to a digital wallet with Bitcoin and Ethereum"
             />
           </div>
         </section>
@@ -462,7 +462,7 @@ export default function ConceptBPage() {
               </h2>
             </div>
             <div className="cb-cta-row" style={{ marginBottom: 0 }}>
-              <a className="cb-btn cb-btn-primary" href="/app/login/">
+              <a className="cb-btn cb-btn-primary" href="/app/apply/">
                 Get started →
               </a>
               <a className="cb-btn cb-btn-outline" href="/contact/">

@@ -1,6 +1,9 @@
 "use client";
 
 import { BRAND } from "@/config/brand";
+import { FooterCompanyDetails } from "@/components/FooterCompanyDetails";
+import { BrandWordmark } from "@/components/BrandWordmark";
+import { MarketingPixel } from "@/components/MarketingPixel";
 import { usePublishedContact } from "@/lib/usePublishedContact";
 
 export function Footer() {
@@ -9,9 +12,9 @@ export function Footer() {
     <footer className="site-footer">
       <div className="container footer-top">
         <div>
-          <a className="wordmark" href="/">
-            <span className="brand-symbol">{BRAND.mark}</span>
-            {BRAND.name.toUpperCase()}
+          <a className="wordmark" href="/" aria-label={`${BRAND.name} home`}>
+            <span className="brand-symbol" aria-hidden="true">{BRAND.mark}</span>
+            <BrandWordmark />
           </a>
           <p>
             Payment infrastructure
@@ -85,13 +88,15 @@ export function Footer() {
           <a href="/legal/">Legal</a>
         </div>
       </div>
-      <div className="container footer-bottom">
-        <span>
-          © 2026 {BRAND.copyrightOwner}.
-          <br />
-          <a href="/legal/">{BRAND.operatorNotice}</a>
-        </span>
-        <span>Connect. Collect. Grow.</span>
+      <div className="container footer-bottom footer-company-bar">
+        <div>
+          <p className="footer-copyright">© 2026 {BRAND.copyrightOwner}.</p>
+          <FooterCompanyDetails />
+        </div>
+        <div className="footer-utilities">
+          <span>Connect. Collect. Grow.</span>
+          <MarketingPixel />
+        </div>
       </div>
     </footer>
   );

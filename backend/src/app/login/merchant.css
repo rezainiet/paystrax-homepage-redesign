@@ -1,0 +1,440 @@
+.merchant-entry,
+.merchant-account {
+  --ink: var(--brand-text, #191916);
+  --paper: var(--brand-paper, #f5f3ee);
+  --surface: var(--brand-surface, #ffffff);
+  --border: var(--brand-border, #d4cfc4);
+  --radius: var(--brand-radius, 8px);
+  font-family: var(--font-brand-body), system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.merchant-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+  min-height: 100svh;
+}
+
+.merchant-cover,
+.merchant-access {
+  padding: clamp(24px, 5vw, 80px);
+}
+
+.merchant-cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  background: var(--paper);
+  gap: 40px;
+  border-right: 1px solid var(--border);
+}
+
+.merchant-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: inherit;
+  min-width: 0;
+}
+
+.merchant-cover h1 {
+  font-family: var(--font-brand-display), system-ui, sans-serif;
+  font-size: clamp(38px, 5vw, 72px);
+  line-height: 1.0;
+  letter-spacing: -0.05em;
+  margin: 16px 0;
+  overflow-wrap: anywhere;
+}
+
+.merchant-account h1 {
+  font-family: var(--font-brand-display), system-ui, sans-serif;
+  font-size: clamp(28px, 4vw, 52px);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  margin: 10px 0 8px;
+  overflow-wrap: anywhere;
+}
+
+.merchant-cover p,
+.merchant-access p,
+.merchant-account p {
+  line-height: 1.55;
+  color: #4f4d45;
+  max-width: 56ch;
+  overflow-wrap: anywhere;
+}
+
+.merchant-eyebrow {
+  font: 600 11px/1.4 var(--font-brand-mono), ui-monospace, monospace;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--brand-accent, #9b371e);
+}
+
+.merchant-access {
+  display: grid;
+  align-content: center;
+}
+
+.merchant-access > div {
+  width: 100%;
+  max-width: 420px;
+  margin: auto;
+}
+
+.merchant-access h2,
+.merchant-account h2 {
+  font-family: var(--font-brand-display), system-ui, sans-serif;
+  font-size: clamp(24px, 2.8vw, 34px);
+  line-height: 1.18;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+  margin: 8px 0 6px;
+}
+
+.merchant-form {
+  display: grid;
+  gap: 15px;
+  margin-top: 22px;
+}
+
+.merchant-form label {
+  display: grid;
+  font-weight: 600;
+  font-size: 13.5px;
+  gap: 6px;
+}
+
+.merchant-form input:not([type="checkbox"]),
+.merchant-form textarea {
+  border: 1px solid #aba79c;
+  padding: 10px 12px;
+  min-height: 44px;
+  border-radius: var(--radius);
+  background: white;
+  min-width: 0;
+  width: 100%;
+  color: #191916;
+  font-size: 14px;
+  transition: border-color 140ms ease;
+}
+
+.merchant-form input:not([type="checkbox"]):focus,
+.merchant-form textarea:focus {
+  border-color: var(--brand-primary, #111110);
+}
+
+.merchant-pw-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.merchant-pw-wrap input {
+  padding-right: 46px !important;
+}
+
+.merchant-pw-toggle {
+  position: absolute;
+  right: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #57554d;
+  cursor: pointer;
+}
+
+.merchant-pw-toggle:hover {
+  background: #f1efe9;
+  color: #191916;
+}
+
+.merchant-checkbox-row {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start;
+  gap: 10px !important;
+  font-weight: 400 !important;
+  font-size: 12.5px !important;
+  line-height: 1.45;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--paper);
+  cursor: pointer;
+}
+
+.merchant-checkbox-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: var(--brand-primary, #111110);
+}
+
+.merchant-form small {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #5b5952;
+}
+
+.merchant-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  background: var(--brand-primary, #111110);
+  color: var(--brand-paper, #f5f3ee);
+  padding: 11px 18px;
+  border: 0;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.merchant-primary:hover:not(:disabled) {
+  background: var(--brand-accent, #b13c20);
+  color: #ffffff;
+}
+
+.merchant-primary:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.merchant-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  border: 1px solid #9d998e;
+  background: var(--paper);
+  color: #191916;
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+
+.merchant-secondary:hover:not(:disabled) {
+  border-color: #191916;
+}
+
+.merchant-secondary:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.merchant-inline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.merchant-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.merchant-status svg {
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.merchant-status.is-ok {
+  background: #e7f2eb;
+  color: #145339;
+  border: 1px solid #b9d5c4;
+}
+
+.merchant-status.is-err {
+  background: #fceae5;
+  color: #8f2815;
+  border: 1px solid #e6b8ac;
+}
+
+.merchant-footlinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 16px;
+  border-top: 1px solid #d6d3ca;
+  margin-top: 24px;
+  padding-top: 16px;
+}
+
+.merchant-cover > a:last-child,
+.merchant-footlinks a,
+.merchant-link,
+.merchant-inline-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.merchant-account {
+  padding: 0 max(16px, calc((100% - 1150px) / 2)) 60px;
+  min-height: 100svh;
+}
+
+.merchant-account header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+}
+
+.merchant-account header form {
+  margin: 0;
+}
+
+.merchant-intro {
+  margin: 24px 0 28px;
+  padding: 22px 24px;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) + 2px);
+  background: var(--paper);
+}
+
+.merchant-intro-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.merchant-email-line {
+  font-family: var(--font-brand-mono), ui-monospace, monospace;
+  font-size: 13px;
+  color: #4f4d45;
+  overflow-wrap: anywhere;
+}
+
+.merchant-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 40px;
+}
+
+.merchant-columns > section {
+  min-width: 0;
+  border-top: 2px solid #23251e;
+  padding-top: 18px;
+}
+
+.merchant-readiness-box {
+  margin-top: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--paper);
+  display: grid;
+  gap: 8px;
+}
+
+.merchant-account h2 {
+  font-size: 22px;
+}
+
+.merchant-account p + h2,
+.merchant-account form + h2 {
+  margin-top: 32px;
+}
+
+.merchant-account article {
+  border-top: 1px solid var(--border);
+  padding: 16px 0;
+}
+
+.merchant-account h3 {
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.merchant-account small {
+  color: #5b5952;
+}
+
+.merchant-message {
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+
+.merchant-message p {
+  white-space: pre-wrap;
+}
+
+.merchant-entry :focus-visible,
+.merchant-account :focus-visible {
+  outline: 3px solid var(--brand-secondary, #174c3b);
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .merchant-entry,
+  .merchant-columns {
+    grid-template-columns: 1fr;
+  }
+  .merchant-cover {
+    gap: 20px;
+    padding: 20px 18px 24px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .merchant-cover h1 {
+    font-size: clamp(32px, 9.5vw, 44px);
+    max-width: 16ch;
+  }
+  .merchant-cover h1 br {
+    display: none;
+  }
+  .merchant-access {
+    align-content: start;
+    padding: 24px 18px 36px;
+  }
+  .merchant-form input:not([type="checkbox"]),
+  .merchant-form textarea {
+    font-size: 16px;
+  }
+  .merchant-intro {
+    margin: 18px 0 22px;
+    padding: 16px;
+  }
+  .merchant-columns {
+    gap: 28px;
+  }
+}

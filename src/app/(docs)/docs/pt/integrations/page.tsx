@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { DocsPageShell } from "@/components/DocsPageShell";
 
 export const metadata: Metadata = {
-  title: "Integrações | Paystrax Docs",
+  title: "Integrações | PayStrax Docs",
   description: "Use as ferramentas e bibliotecas do seu ambiente.",
 };
 

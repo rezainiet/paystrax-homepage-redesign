@@ -1,22 +1,22 @@
-# CircusPay — Français
+# PayStrax — Français
 
 Cette documentation est publique. Seuls les appels API et la gestion de votre compte nécessitent une authentification.
 
-- [Documentation](https://circus-pay.com/docs/markdown/introduction.md)
-- [Votre premier paiement](https://circus-pay.com/docs/markdown/quickstart.md)
-- [Authentification](https://circus-pay.com/docs/markdown/authentication.md)
-- [Créer un checkout](https://circus-pay.com/docs/markdown/create-payment.md)
-- [Moyens de paiement](https://circus-pay.com/docs/markdown/payment-methods.md)
-- [Checkout Studio & thèmes](https://circus-pay.com/docs/markdown/themes.md)
-- [Transactions & statuts](https://circus-pay.com/docs/markdown/transactions.md)
-- [Liens de paiement](https://circus-pay.com/docs/markdown/payment-links.md)
-- [Webhooks](https://circus-pay.com/docs/markdown/webhooks.md)
-- [Mode test](https://circus-pay.com/docs/markdown/testing.md)
-- [Erreurs & dépannage](https://circus-pay.com/docs/markdown/errors.md)
-- [Intégrations](https://circus-pay.com/docs/markdown/integrations.md)
-- [Skills & outils IA](https://circus-pay.com/docs/markdown/ai-tools.md)
+- [Documentation](https://pay-strax.com/docs/markdown/introduction.md)
+- [Votre premier paiement](https://pay-strax.com/docs/markdown/quickstart.md)
+- [Authentification](https://pay-strax.com/docs/markdown/authentication.md)
+- [Créer un checkout](https://pay-strax.com/docs/markdown/create-payment.md)
+- [Moyens de paiement](https://pay-strax.com/docs/markdown/payment-methods.md)
+- [Checkout Studio & thèmes](https://pay-strax.com/docs/markdown/themes.md)
+- [Transactions & statuts](https://pay-strax.com/docs/markdown/transactions.md)
+- [Liens de paiement](https://pay-strax.com/docs/markdown/payment-links.md)
+- [Webhooks](https://pay-strax.com/docs/markdown/webhooks.md)
+- [Mode test](https://pay-strax.com/docs/markdown/testing.md)
+- [Erreurs & dépannage](https://pay-strax.com/docs/markdown/errors.md)
+- [Intégrations](https://pay-strax.com/docs/markdown/integrations.md)
+- [Skills & outils IA](https://pay-strax.com/docs/markdown/ai-tools.md)
 
 ## Skills
-- [SKILL.md](https://circus-pay.com/docs/skills/circuspay-integration/SKILL.md)
-- [ZIP](https://circus-pay.com/docs/circuspay-integration.zip)
-- [llms-full.txt](https://circus-pay.com/docs/llms-full.txt)
+- [SKILL.md](https://pay-strax.com/docs/skills/paystrax-integration/SKILL.md)
+- [ZIP](https://pay-strax.com/docs/paystrax-integration.zip)
+- [llms-full.txt](https://pay-strax.com/docs/llms-full.txt)

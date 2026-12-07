@@ -16,7 +16,7 @@ export function Hero() {
             payments in one place.
           </p>
           <div className="button-row">
-            <a className="button primary" href="/app/login/">
+            <a className="button primary" href="/app/apply/">
               Get started <span>↗</span>
             </a>
             <a className="button outline" href="/contact/">
@@ -53,7 +53,7 @@ export function Hero() {
             src="/design/hd/product-gateway.webp"
             width={800}
             height={520}
-            alt="Illustrative Paystrax dashboard with payment methods and transaction tracking"
+            alt="Illustrative PayStrax dashboard with payment methods and transaction tracking"
             fetchPriority="high"
           />
           <p className="art-caption">Illustrative product interface</p>

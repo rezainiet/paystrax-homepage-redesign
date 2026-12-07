@@ -185,5 +185,9 @@ export function DocsPageShell({
     };
   }, [docsBase, locale]);
 
-  return <div dangerouslySetInnerHTML={{ __html: bodyHtml }} />;
+  const content = bodyHtml.replace(
+    /(<main\b[^>]*>)/,
+    '$1<p role="note" style="margin:1rem 0;padding:.75rem 1rem;border:1px solid currentColor;border-radius:.5rem">Integration examples are for reference. Confirm your API base URL and credentials with PayStrax before making requests.</p>',
+  );
+  return <div dangerouslySetInnerHTML={{ __html: content }} />;
 }

@@ -8,13 +8,13 @@ GET`/transactions.php?order_id=ORDER-DEMO-001`
 
 Terminal
 ```
-curl "https://circus-pay.com/api/transactions.php?order_id=ORDER-DEMO-001" \
+curl "https://pay-strax.com/api/transactions.php?order_id=ORDER-DEMO-001" \
   -H "Authorization: Bearer $CIRCUSPAY_SECRET_KEY"
 ```
 
 JavaScript
 ```
-const response = await fetch("https://circus-pay.com/api/transactions.php?order_id=ORDER-DEMO-001", {
+const response = await fetch("https://pay-strax.com/api/transactions.php?order_id=ORDER-DEMO-001", {
   method: "GET",
   headers: {
     Authorization: `Bearer ${process.env.CIRCUSPAY_SECRET_KEY}`
@@ -30,7 +30,7 @@ console.log(result);
 PHP
 ```
 <?php
-$ch = curl_init("https://circus-pay.com/api/transactions.php?order_id=ORDER-DEMO-001");
+$ch = curl_init("https://pay-strax.com/api/transactions.php?order_id=ORDER-DEMO-001");
 curl_setopt_array($ch, [
   CURLOPT_RETURNTRANSFER => true,
   CURLOPT_TIMEOUT => 20,
@@ -54,7 +54,7 @@ Python
 import os, requests
 
 response = requests.get(
-    "https://circus-pay.com/api/transactions.php?order_id=ORDER-DEMO-001",
+    "https://pay-strax.com/api/transactions.php?order_id=ORDER-DEMO-001",
     headers={"Authorization": "Bearer " + os.environ["CIRCUSPAY_SECRET_KEY"]},
     timeout=20,
 )

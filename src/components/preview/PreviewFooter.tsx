@@ -1,6 +1,9 @@
 "use client";
 
 import { BRAND } from "@/config/brand";
+import { BrandWordmark } from "@/components/BrandWordmark";
+import { FooterCompanyDetails } from "@/components/FooterCompanyDetails";
+import { MarketingPixel } from "@/components/MarketingPixel";
 import { FOOTER_COLUMNS } from "@/data/homepage";
 import { usePublishedContact } from "@/lib/usePublishedContact";
 
@@ -15,15 +18,14 @@ export function PreviewFooter({
 
   return (
     <footer className={`${prefix}-footer`}>
-      <div className={`${prefix}-container`}>
+      <div className={homeHref === "/" ? "hp-container" : `${prefix}-container`}>
         <div className={`${prefix}-footer-top`}>
           <div className={`${prefix}-footer-brand`}>
-            <a className={`${prefix}-wordmark`} href={homeHref}>
+            <a className={`${prefix}-wordmark`} href={homeHref} aria-label={`${BRAND.name} home`}>
               <span className={`${prefix}-brand-symbol`} aria-hidden="true">
                 {BRAND.mark}
               </span>
-              {BRAND.wordmarkLead}
-              <span>{BRAND.wordmarkAccent}</span>
+              <BrandWordmark />
             </a>
             <p>
               Payment infrastructure
@@ -81,12 +83,15 @@ export function PreviewFooter({
           ))}
         </div>
 
-        <div className={`${prefix}-footer-bottom`}>
-          <span>
-            © 2026 {BRAND.copyrightOwner}. {BRAND.name}.{" "}
-            <a href="/legal/">{BRAND.operatorNotice}</a>
-          </span>
-          <span>Connect. Collect. Grow.</span>
+        <div className={`${prefix}-footer-bottom footer-company-bar`}>
+          <div>
+            <p className="footer-copyright">© 2026 {BRAND.copyrightOwner}.</p>
+            <FooterCompanyDetails />
+          </div>
+          <div className="footer-utilities">
+            <span>Connect. Collect. Grow.</span>
+            {homeHref === "/" && <MarketingPixel />}
+          </div>
         </div>
       </div>
     </footer>

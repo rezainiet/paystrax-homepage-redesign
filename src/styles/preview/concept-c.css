@@ -93,7 +93,7 @@
   color: var(--cc-ink);
   white-space: nowrap;
 }
-.cc-wordmark > span:last-child {
+.cc-wordmark .wordmark-accent {
   color: var(--cc-accent);
 }
 .cc-brand-symbol {
@@ -528,7 +528,7 @@
 .cc-footer .cc-wordmark {
   color: #fff;
 }
-.cc-footer .cc-wordmark > span:last-child {
+.cc-footer .cc-wordmark .wordmark-accent {
   color: #93c5fd;
 }
 .cc-footer .cc-brand-symbol {

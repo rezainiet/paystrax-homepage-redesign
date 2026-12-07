@@ -1,8 +1,10 @@
+const configuredApiUrl = process.env.NEXT_PUBLIC_PAYSTRAX_API_URL?.trim() || "";
+
 export const AUTH_CONFIG = {
-  apiBaseUrl: (process.env.NEXT_PUBLIC_PAYSTRAX_API_URL || "").replace(/\/+$/, ""),
+  apiBaseUrl: configuredApiUrl.replace(/\/+$/, ""),
   routes: {
     login: "/api/merchant/login",
-    register: "/api/merchant/register",
+    application: "/api/applications",
     verifyEmail: "/api/merchant/verify-email",
     resendVerification: "/api/merchant/resend-verification",
     forgotPassword: "/api/merchant/forgot-password",
@@ -16,10 +18,11 @@ export const AUTH_CONFIG = {
   dashboardPath: "/dashboard",
   verifyEmailPath: "/verify-email",
   loginPath: "/app/login/",
+  applyPath: "/app/apply/",
 } as const;
 
 export function isBackendConfigured(): boolean {
-  return AUTH_CONFIG.apiBaseUrl.length > 0;
+  return configuredApiUrl.length > 0;
 }
 
 /**

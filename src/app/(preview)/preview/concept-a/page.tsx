@@ -13,7 +13,7 @@ import {
 } from "@/data/homepage";
 
 export const metadata: Metadata = {
-  title: "Paystrax — Concept A: Enterprise Fintech",
+  title: "PayStrax — Concept A: Enterprise Fintech",
   description:
     "Explore dedicated processing, payment integrations, Checkout Studio and a connected merchant experience.",
 };
@@ -46,7 +46,7 @@ export default function ConceptAPage() {
                   payments in one place.
                 </p>
                 <div className="ca-cta-row">
-                  <a className="ca-btn ca-btn-primary" href="/app/login/">
+                  <a className="ca-btn ca-btn-primary" href="/app/apply/">
                     Get started →
                   </a>
                   <a className="ca-btn ca-btn-outline" href="/contact/">
@@ -66,7 +66,7 @@ export default function ConceptAPage() {
                   sizes="(max-width: 768px) 100vw, 600px"
                   width={800}
                   height={533}
-                  alt="Illustrative Paystrax dashboard with payment methods and transaction tracking"
+                  alt="Illustrative PayStrax dashboard with payment methods and transaction tracking"
                   fetchPriority="high"
                   decoding="sync"
                 />
@@ -206,7 +206,7 @@ export default function ConceptAPage() {
                   <br />A new way to pay.
                 </h2>
                 <p className="ca-lead" style={{ marginTop: 14 }}>
-                  Meet the next chapter of Paystrax: crypto-funded payment cards,
+                  Meet the next chapter of PayStrax: crypto-funded payment cards,
                   designed to connect your digital assets with everyday spending.
                 </p>
                 <div className="ca-benefit-list">
@@ -229,7 +229,7 @@ export default function ConceptAPage() {
                   height={533}
                   loading="lazy"
                   decoding="async"
-                  alt="Concept Paystrax crypto payment card connected to a digital wallet with Bitcoin and Ethereum"
+                  alt="Concept PayStrax crypto payment card connected to a digital wallet with Bitcoin and Ethereum"
                 />
                 <figcaption>Concept illustration · Coming soon</figcaption>
               </figure>
@@ -457,7 +457,7 @@ export default function ConceptAPage() {
               </h2>
             </div>
             <div className="ca-cta-row" style={{ marginBottom: 0 }}>
-              <a className="ca-btn ca-btn-primary" href="/app/login/">
+              <a className="ca-btn ca-btn-primary" href="/app/apply/">
                 Get started →
               </a>
               <a className="ca-btn ca-btn-outline" href="/contact/">

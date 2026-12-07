@@ -1,17 +1,17 @@
-# CircusPay API — Português
+# PayStrax API — Português
 
 # Documentação
 
-Crie um checkout, mantenha a sua identidade e receba a confirmação no servidor. As ferramentas para ligar o seu negócio ao CircusPay.
+Crie um checkout, mantenha a sua identidade e receba a confirmação no servidor. As ferramentas para ligar o seu negócio ao PayStrax.
 
-CIRCUSPAY PARA PROGRAMADORES
+PayStrax PARA PROGRAMADORES
 
 # Pagamentos.
 Integrados com simplicidade.
 
-Crie um checkout, mantenha a sua identidade e receba a confirmação no servidor. As ferramentas para ligar o seu negócio ao CircusPay.
+Crie um checkout, mantenha a sua identidade e receba a confirmação no servidor. As ferramentas para ligar o seu negócio ao PayStrax.
 
-[Iniciar a integração ↗](https://circus-pay.com/docs/pt/quickstart/)[Referência API →](https://circus-pay.com/docs/pt/create-payment/)
+[Iniciar a integração ↗](https://pay-strax.com/docs/pt/quickstart/)[Referência API →](https://pay-strax.com/docs/pt/create-payment/)
 
 01 · Criar→02 · Receber→03 · Confirmar
 
@@ -21,31 +21,31 @@ Crie um checkout, mantenha a sua identidade e receba a confirmação no servidor
 
 Um pedido ao servidor. Um URL de pagamento pronto a partilhar.
 
-**Guia de introdução →**](https://circus-pay.com/docs/pt/quickstart/)[⌁
+**Guia de introdução →**](https://pay-strax.com/docs/pt/quickstart/)[⌁
 
 ### Mantenha a sincronização
 
 Receba eventos e verifique as assinaturas dos webhooks.
 
-**Configurar notificações →**](https://circus-pay.com/docs/pt/webhooks/)[▤
+**Configurar notificações →**](https://pay-strax.com/docs/pt/webhooks/)[▤
 
 ### Os métodos certos
 
 Cartões, métodos locais e crypto: adapte cada checkout.
 
-**Explorar métodos →**](https://circus-pay.com/docs/pt/payment-methods/)[◈
+**Explorar métodos →**](https://pay-strax.com/docs/pt/payment-methods/)[◈
 
 ### O seu design, por API
 
 Aplique os temas do Checkout Studio com um simples identificador.
 
-**Personalizar o checkout →**](https://circus-pay.com/docs/pt/themes/)
+**Personalizar o checkout →**](https://pay-strax.com/docs/pt/themes/)
 
 ## Uma API, um ponto de partida
 
 URL base
 ```
-https://circus-pay.com/api
+https://pay-strax.com/api
 ```
 
 **Importante**
@@ -69,7 +69,7 @@ POST`/checkout/create.php`
 
 Terminal
 ```
-curl "https://circus-pay.com/api/checkout/create.php" \
+curl "https://pay-strax.com/api/checkout/create.php" \
   -H "Authorization: Bearer $CIRCUSPAY_SECRET_KEY" \
   -H "Content-Type: application/json" \
   --data '{
@@ -85,7 +85,7 @@ curl "https://circus-pay.com/api/checkout/create.php" \
 
 JavaScript
 ```
-const response = await fetch("https://circus-pay.com/api/checkout/create.php", {
+const response = await fetch("https://pay-strax.com/api/checkout/create.php", {
   method: "POST",
   headers: {
     Authorization: `Bearer ${process.env.CIRCUSPAY_SECRET_KEY}`,
@@ -111,7 +111,7 @@ console.log(result);
 PHP
 ```
 <?php
-$ch = curl_init("https://circus-pay.com/api/checkout/create.php");
+$ch = curl_init("https://pay-strax.com/api/checkout/create.php");
 curl_setopt_array($ch, [
   CURLOPT_RETURNTRANSFER => true,
   CURLOPT_TIMEOUT => 20,
@@ -145,7 +145,7 @@ Python
 import os, requests
 
 response = requests.post(
-    "https://circus-pay.com/api/checkout/create.php",
+    "https://pay-strax.com/api/checkout/create.php",
     headers={"Authorization": "Bearer " + os.environ["CIRCUSPAY_SECRET_KEY"]},
     json={'amount': 2499, 'currency': 'EUR', 'productName': 'Ma commande', 'orderId': 'ORDER-DEMO-001', 'successUrl': 'https://example.com/payment/return', 'cancelUrl': 'https://example.com/payment/cancel', 'testMode': True},
     timeout=20,
@@ -170,7 +170,7 @@ Excerto ilustrativo da resposta
 {
   "success": true,
   "token": "pay_EXAMPLE",
-  "url": "https://circus-pay.com/sandbox/pay_EXAMPLE",
+  "url": "https://pay-strax.com/sandbox/pay_EXAMPLE",
   "orderId": "ORDER-DEMO-001",
   "test": true,
   "mode": "test"
@@ -179,7 +179,7 @@ Excerto ilustrativo da resposta
 
 ## 4. Confirmar no servidor
 
-Configure um [webhook assinado](https://circus-pay.com/docs/pt/webhooks/) e verifique a encomenda, o montante, a moeda e o estado. Uma visita ao URL de retorno não comprova o pagamento.
+Configure um [webhook assinado](https://pay-strax.com/docs/pt/webhooks/) e verifique a encomenda, o montante, a moeda e o estado. Uma visita ao URL de retorno não comprova o pagamento.
 
 ## 5. Passar para produção
 
@@ -214,7 +214,7 @@ Operações sensíveis, como transferências de saída e gestão de chaves, pode
 
 **Importante**
 
-A base recomendada é `https://circus-pay.com/api`. Os caminhos das integrações existentes não mudam. Esta documentação não exige migração.
+A base recomendada é `https://pay-strax.com/api`. Os caminhos das integrações existentes não mudam. Esta documentação não exige migração.
 
 
 ---
@@ -227,7 +227,7 @@ POST`/checkout/create.php`
 
 Terminal
 ```
-curl "https://circus-pay.com/api/checkout/create.php" \
+curl "https://pay-strax.com/api/checkout/create.php" \
   -H "Authorization: Bearer $CIRCUSPAY_SECRET_KEY" \
   -H "Content-Type: application/json" \
   --data '{
@@ -242,7 +242,7 @@ curl "https://circus-pay.com/api/checkout/create.php" \
 
 JavaScript
 ```
-const response = await fetch("https://circus-pay.com/api/checkout/create.php", {
+const response = await fetch("https://pay-strax.com/api/checkout/create.php", {
   method: "POST",
   headers: {
     Authorization: `Bearer ${process.env.CIRCUSPAY_SECRET_KEY}`,
@@ -267,7 +267,7 @@ console.log(result);
 PHP
 ```
 <?php
-$ch = curl_init("https://circus-pay.com/api/checkout/create.php");
+$ch = curl_init("https://pay-strax.com/api/checkout/create.php");
 curl_setopt_array($ch, [
   CURLOPT_RETURNTRANSFER => true,
   CURLOPT_TIMEOUT => 20,
@@ -300,7 +300,7 @@ Python
 import os, requests
 
 response = requests.post(
-    "https://circus-pay.com/api/checkout/create.php",
+    "https://pay-strax.com/api/checkout/create.php",
     headers={"Authorization": "Bearer " + os.environ["CIRCUSPAY_SECRET_KEY"]},
     json={'amount': 2499, 'currency': 'EUR', 'productName': 'Ma commande', 'orderId': 'ORDER-DEMO-001', 'successUrl': 'https://example.com/payment/return', 'cancelUrl': 'https://example.com/payment/cancel'},
     timeout=20,
@@ -369,13 +369,13 @@ GET`/payment-methods.php`
 
 Terminal
 ```
-curl "https://circus-pay.com/api/payment-methods.php" \
+curl "https://pay-strax.com/api/payment-methods.php" \
   -H "Authorization: Bearer $CIRCUSPAY_SECRET_KEY"
 ```
 
 JavaScript
 ```
-const response = await fetch("https://circus-pay.com/api/payment-methods.php", {
+const response = await fetch("https://pay-strax.com/api/payment-methods.php", {
   method: "GET",
   headers: {
     Authorization: `Bearer ${process.env.CIRCUSPAY_SECRET_KEY}`
@@ -391,7 +391,7 @@ console.log(result);
 PHP
 ```
 <?php
-$ch = curl_init("https://circus-pay.com/api/payment-methods.php");
+$ch = curl_init("https://pay-strax.com/api/payment-methods.php");
 curl_setopt_array($ch, [
   CURLOPT_RETURNTRANSFER => true,
   CURLOPT_TIMEOUT => 20,
@@ -415,7 +415,7 @@ Python
 import os, requests
 
 response = requests.get(
-    "https://circus-pay.com/api/payment-methods.php",
+    "https://pay-strax.com/api/payment-methods.php",
     headers={"Authorization": "Bearer " + os.environ["CIRCUSPAY_SECRET_KEY"]},
     timeout=20,
 )
@@ -447,7 +447,7 @@ POST`/checkout/create.php`
 
 Terminal
 ```
-curl "https://circus-pay.com/api/checkout/create.php" \
+curl "https://pay-strax.com/api/checkout/create.php" \
   -H "Authorization: Bearer $CIRCUSPAY_SECRET_KEY" \
   -H "Content-Type: application/json" \
   --data '{
@@ -463,7 +463,7 @@ curl "https://circus-pay.com/api/checkout/create.php" \
 
 JavaScript
 ```
-const response = await fetch("https://circus-pay.com/api/checkout/create.php", {
+const response = await fetch("https://pay-strax.com/api/checkout/create.php", {
   method: "POST",
   headers: {
     Authorization: `Bearer ${process.env.CIRCUSPAY_SECRET_KEY}`,
@@ -489,7 +489,7 @@ console.log(result);
 PHP
 ```
 <?php
-$ch = curl_init("https://circus-pay.com/api/checkout/create.php");
+$ch = curl_init("https://pay-strax.com/api/checkout/create.php");
 curl_setopt_array($ch, [
   CURLOPT_RETURNTRANSFER => true,
   CURLOPT_TIMEOUT => 20,
@@ -523,7 +523,7 @@ Python
 import os, requests
 
 response = requests.post(
-    "https://circus-pay.com/api/checkout/create.php",
+    "https://pay-strax.com/api/checkout/create.php",
     headers={"Authorization": "Bearer " + os.environ["CIRCUSPAY_SECRET_KEY"]},
     json={'amount': 15000, 'currency': 'PLN', 'productName': 'Commande BLIK', 'orderId': 'BLIK-DEMO-001', 'paymentMethods': ['blik']},
     timeout=20,
@@ -572,7 +572,7 @@ POST`/checkout/create.php`
 
 Terminal
 ```
-curl "https://circus-pay.com/api/checkout/create.php" \
+curl "https://pay-strax.com/api/checkout/create.php" \
   -H "Authorization: Bearer $CIRCUSPAY_SECRET_KEY" \
   -H "Content-Type: application/json" \
   --data '{
@@ -588,7 +588,7 @@ curl "https://circus-pay.com/api/checkout/create.php" \
 
 JavaScript
 ```
-const response = await fetch("https://circus-pay.com/api/checkout/create.php", {
+const response = await fetch("https://pay-strax.com/api/checkout/create.php", {
   method: "POST",
   headers: {
     Authorization: `Bearer ${process.env.CIRCUSPAY_SECRET_KEY}`,
@@ -614,7 +614,7 @@ console.log(result);
 PHP
 ```
 <?php
-$ch = curl_init("https://circus-pay.com/api/checkout/create.php");
+$ch = curl_init("https://pay-strax.com/api/checkout/create.php");
 curl_setopt_array($ch, [
   CURLOPT_RETURNTRANSFER => true,
   CURLOPT_TIMEOUT => 20,
@@ -648,7 +648,7 @@ Python
 import os, requests
 
 response = requests.post(
-    "https://circus-pay.com/api/checkout/create.php",
+    "https://pay-strax.com/api/checkout/create.php",
     headers={"Authorization": "Bearer " + os.environ["CIRCUSPAY_SECRET_KEY"]},
     json={'amount': 2499, 'currency': 'EUR', 'productName': 'Ma commande', 'orderId': 'ORDER-DEMO-001', 'successUrl': 'https://example.com/payment/return', 'cancelUrl': 'https://example.com/payment/cancel', 'theme_id': 'ma-boutique'},
     timeout=20,
@@ -692,13 +692,13 @@ GET`/transactions.php?order_id=ORDER-DEMO-001`
 
 Terminal
 ```
-curl "https://circus-pay.com/api/transactions.php?order_id=ORDER-DEMO-001" \
+curl "https://pay-strax.com/api/transactions.php?order_id=ORDER-DEMO-001" \
   -H "Authorization: Bearer $CIRCUSPAY_SECRET_KEY"
 ```
 
 JavaScript
 ```
-const response = await fetch("https://circus-pay.com/api/transactions.php?order_id=ORDER-DEMO-001", {
+const response = await fetch("https://pay-strax.com/api/transactions.php?order_id=ORDER-DEMO-001", {
   method: "GET",
   headers: {
     Authorization: `Bearer ${process.env.CIRCUSPAY_SECRET_KEY}`
@@ -714,7 +714,7 @@ console.log(result);
 PHP
 ```
 <?php
-$ch = curl_init("https://circus-pay.com/api/transactions.php?order_id=ORDER-DEMO-001");
+$ch = curl_init("https://pay-strax.com/api/transactions.php?order_id=ORDER-DEMO-001");
 curl_setopt_array($ch, [
   CURLOPT_RETURNTRANSFER => true,
   CURLOPT_TIMEOUT => 20,
@@ -738,7 +738,7 @@ Python
 import os, requests
 
 response = requests.get(
-    "https://circus-pay.com/api/transactions.php?order_id=ORDER-DEMO-001",
+    "https://pay-strax.com/api/transactions.php?order_id=ORDER-DEMO-001",
     headers={"Authorization": "Bearer " + os.environ["CIRCUSPAY_SECRET_KEY"]},
     timeout=20,
 )
@@ -795,13 +795,13 @@ GET`/payment-links.php?source=api`
 
 Terminal
 ```
-curl "https://circus-pay.com/api/payment-links.php?source=api" \
+curl "https://pay-strax.com/api/payment-links.php?source=api" \
   -H "Authorization: Bearer $CIRCUSPAY_SECRET_KEY"
 ```
 
 JavaScript
 ```
-const response = await fetch("https://circus-pay.com/api/payment-links.php?source=api", {
+const response = await fetch("https://pay-strax.com/api/payment-links.php?source=api", {
   method: "GET",
   headers: {
     Authorization: `Bearer ${process.env.CIRCUSPAY_SECRET_KEY}`
@@ -817,7 +817,7 @@ console.log(result);
 PHP
 ```
 <?php
-$ch = curl_init("https://circus-pay.com/api/payment-links.php?source=api");
+$ch = curl_init("https://pay-strax.com/api/payment-links.php?source=api");
 curl_setopt_array($ch, [
   CURLOPT_RETURNTRANSFER => true,
   CURLOPT_TIMEOUT => 20,
@@ -841,7 +841,7 @@ Python
 import os, requests
 
 response = requests.get(
-    "https://circus-pay.com/api/payment-links.php?source=api",
+    "https://pay-strax.com/api/payment-links.php?source=api",
     headers={"Authorization": "Bearer " + os.environ["CIRCUSPAY_SECRET_KEY"]},
     timeout=20,
 )
@@ -867,7 +867,7 @@ A ausência de links na lista predefinida não significa que a criação falhou.
 
 ## Criar um link
 
-Use [POST /checkout/create.php](https://circus-pay.com/docs/pt/create-payment/). Guarde `orderId` e `url` no sistema para associar a encomenda ao checkout.
+Use [POST /checkout/create.php](https://pay-strax.com/docs/pt/create-payment/). Guarde `orderId` e `url` no sistema para associar a encomenda ao checkout.
 
 
 ---
@@ -882,7 +882,7 @@ POST`/webhooks.php`
 
 Terminal
 ```
-curl "https://circus-pay.com/api/webhooks.php" \
+curl "https://pay-strax.com/api/webhooks.php" \
   -H "Authorization: Bearer $CIRCUSPAY_SECRET_KEY" \
   -H "Content-Type: application/json" \
   --data '{
@@ -898,7 +898,7 @@ curl "https://circus-pay.com/api/webhooks.php" \
 
 JavaScript
 ```
-const response = await fetch("https://circus-pay.com/api/webhooks.php", {
+const response = await fetch("https://pay-strax.com/api/webhooks.php", {
   method: "POST",
   headers: {
     Authorization: `Bearer ${process.env.CIRCUSPAY_SECRET_KEY}`,
@@ -924,7 +924,7 @@ console.log(result);
 PHP
 ```
 <?php
-$ch = curl_init("https://circus-pay.com/api/webhooks.php");
+$ch = curl_init("https://pay-strax.com/api/webhooks.php");
 curl_setopt_array($ch, [
   CURLOPT_RETURNTRANSFER => true,
   CURLOPT_TIMEOUT => 20,
@@ -958,7 +958,7 @@ Python
 import os, requests
 
 response = requests.post(
-    "https://circus-pay.com/api/webhooks.php",
+    "https://pay-strax.com/api/webhooks.php",
     headers={"Authorization": "Bearer " + os.environ["CIRCUSPAY_SECRET_KEY"]},
     json={'url': 'https://example.com/webhooks/circuspay', 'events': ['payment.succeeded', 'payment.failed', 'payment.refunded'], 'description': 'Boutique principale'},
     timeout=20,
@@ -1020,7 +1020,7 @@ POST`/webhooks.php?action=test`
 
 Terminal
 ```
-curl "https://circus-pay.com/api/webhooks.php?action=test" \
+curl "https://pay-strax.com/api/webhooks.php?action=test" \
   -H "Authorization: Bearer $CIRCUSPAY_SECRET_KEY" \
   -H "Content-Type: application/json" \
   --data '{
@@ -1030,7 +1030,7 @@ curl "https://circus-pay.com/api/webhooks.php?action=test" \
 
 JavaScript
 ```
-const response = await fetch("https://circus-pay.com/api/webhooks.php?action=test", {
+const response = await fetch("https://pay-strax.com/api/webhooks.php?action=test", {
   method: "POST",
   headers: {
     Authorization: `Bearer ${process.env.CIRCUSPAY_SECRET_KEY}`,
@@ -1050,7 +1050,7 @@ console.log(result);
 PHP
 ```
 <?php
-$ch = curl_init("https://circus-pay.com/api/webhooks.php?action=test");
+$ch = curl_init("https://pay-strax.com/api/webhooks.php?action=test");
 curl_setopt_array($ch, [
   CURLOPT_RETURNTRANSFER => true,
   CURLOPT_TIMEOUT => 20,
@@ -1078,7 +1078,7 @@ Python
 import os, requests
 
 response = requests.post(
-    "https://circus-pay.com/api/webhooks.php?action=test",
+    "https://pay-strax.com/api/webhooks.php?action=test",
     headers={"Authorization": "Bearer " + os.environ["CIRCUSPAY_SECRET_KEY"]},
     json={'id': 123},
     timeout=20,
@@ -1096,13 +1096,13 @@ GET`/webhooks.php?id=123&logs=1`
 
 Terminal
 ```
-curl "https://circus-pay.com/api/webhooks.php?id=123&logs=1" \
+curl "https://pay-strax.com/api/webhooks.php?id=123&logs=1" \
   -H "Authorization: Bearer $CIRCUSPAY_SECRET_KEY"
 ```
 
 JavaScript
 ```
-const response = await fetch("https://circus-pay.com/api/webhooks.php?id=123&logs=1", {
+const response = await fetch("https://pay-strax.com/api/webhooks.php?id=123&logs=1", {
   method: "GET",
   headers: {
     Authorization: `Bearer ${process.env.CIRCUSPAY_SECRET_KEY}`
@@ -1118,7 +1118,7 @@ console.log(result);
 PHP
 ```
 <?php
-$ch = curl_init("https://circus-pay.com/api/webhooks.php?id=123&logs=1");
+$ch = curl_init("https://pay-strax.com/api/webhooks.php?id=123&logs=1");
 curl_setopt_array($ch, [
   CURLOPT_RETURNTRANSFER => true,
   CURLOPT_TIMEOUT => 20,
@@ -1142,7 +1142,7 @@ Python
 import os, requests
 
 response = requests.get(
-    "https://circus-pay.com/api/webhooks.php?id=123&logs=1",
+    "https://pay-strax.com/api/webhooks.php?id=123&logs=1",
     headers={"Authorization": "Bearer " + os.environ["CIRCUSPAY_SECRET_KEY"]},
     timeout=20,
 )
@@ -1168,7 +1168,7 @@ POST`/checkout/create.php`
 
 Terminal
 ```
-curl "https://circus-pay.com/api/checkout/create.php" \
+curl "https://pay-strax.com/api/checkout/create.php" \
   -H "Authorization: Bearer $CIRCUSPAY_SECRET_KEY" \
   -H "Content-Type: application/json" \
   --data '{
@@ -1181,7 +1181,7 @@ curl "https://circus-pay.com/api/checkout/create.php" \
 
 JavaScript
 ```
-const response = await fetch("https://circus-pay.com/api/checkout/create.php", {
+const response = await fetch("https://pay-strax.com/api/checkout/create.php", {
   method: "POST",
   headers: {
     Authorization: `Bearer ${process.env.CIRCUSPAY_SECRET_KEY}`,
@@ -1204,7 +1204,7 @@ console.log(result);
 PHP
 ```
 <?php
-$ch = curl_init("https://circus-pay.com/api/checkout/create.php");
+$ch = curl_init("https://pay-strax.com/api/checkout/create.php");
 curl_setopt_array($ch, [
   CURLOPT_RETURNTRANSFER => true,
   CURLOPT_TIMEOUT => 20,
@@ -1235,7 +1235,7 @@ Python
 import os, requests
 
 response = requests.post(
-    "https://circus-pay.com/api/checkout/create.php",
+    "https://pay-strax.com/api/checkout/create.php",
     headers={"Authorization": "Bearer " + os.environ["CIRCUSPAY_SECRET_KEY"]},
     json={'amount': 1000, 'currency': 'EUR', 'orderId': 'TEST-DEMO-001', 'testMode': True},
     timeout=20,
@@ -1300,7 +1300,7 @@ Consulte os registos de entrega, o URL público HTTPS e a resposta do servidor. 
 
 ## Contactar o suporte
 
-Indique data e hora, caminho API, referência da encomenda e mensagem de erro. Oculte as chaves e os dados pessoais. [Contactar o CircusPay →](https://circus-pay.com/contact/)
+Indique data e hora, caminho API, referência da encomenda e mensagem de erro. Oculte as chaves e os dados pessoais. [Contactar o PayStrax →](https://pay-strax.com/contact/)
 
 
 ---
@@ -1315,13 +1315,13 @@ A API usa HTTPS e JSON. Os exemplos funcionam com cURL, fetch do Node.js, a exte
 
 ## Conectores de comércio eletrónico
 
-Consulte os conectores e a sua disponibilidade na [página de integrações](https://circus-pay.com/integrations/). Use o módulo adequado à loja e à conta.
+Consulte os conectores e a sua disponibilidade na [página de integrações](https://pay-strax.com/integrations/). Use o módulo adequado à loja e à conta.
 
 ## Documentação para as suas ferramentas
 
 Uma versão de texto pública reúne estes guias para ferramentas de desenvolvimento e assistentes de código.
 
-[Descarregar a referência de texto ↓](https://circus-pay.com/docs/pt/reference.txt)
+[Descarregar a referência de texto ↓](https://pay-strax.com/docs/pt/reference.txt)
 
 ## Compatibilidade das integrações existentes
 
@@ -1332,16 +1332,16 @@ Publicar este centro de documentação não altera os endpoints, as chaves ou o 
 
 # Skills e ferramentas de IA
 
-Integre o CircusPay com o seu assistente de desenvolvimento.
+Integre o PayStrax com o seu assistente de desenvolvimento.
 
 PARA PROGRAMADORES E AGENTES
 
 ## O seu assistente.
 A documentação certa.
 
-Forneça à ferramenta de desenvolvimento os parâmetros reais do CircusPay, exemplos e regras de confirmação de pagamentos.
+Forneça à ferramenta de desenvolvimento os parâmetros reais do PayStrax, exemplos e regras de confirmação de pagamentos.
 
-[Descarregar o skill ↓](https://circus-pay.com/docs/pt/circuspay-integration.zip)
+[Descarregar o skill ↓](https://pay-strax.com/docs/pt/paystrax-integration.zip)
 
 ## Escolher o formato certo
 
@@ -1351,30 +1351,30 @@ Forneça à ferramenta de desenvolvimento os parâmetros reais do CircusPay, exe
 
 Índice leve: guias, referência completa e skill.
 
-**Abrir o índice →**](https://circus-pay.com/docs/pt/llms.txt)[≡
+**Abrir o índice →**](https://pay-strax.com/docs/pt/llms.txt)[≡
 
 ### Referência completa
 
 Versão Markdown com os blocos de código preservados.
 
-**Abrir a referência →**](https://circus-pay.com/docs/pt/llms-full.txt)[⌘
+**Abrir a referência →**](https://pay-strax.com/docs/pt/llms-full.txt)[⌘
 
 ### Skill de integração
 
 Um ponto de entrada breve e seis referências para o assistente.
 
-**Ler SKILL.md →**](https://circus-pay.com/docs/pt/skills/circuspay-integration/SKILL.md)[↓
+**Ler SKILL.md →**](https://pay-strax.com/docs/pt/skills/paystrax-integration/SKILL.md)[↓
 
 ### Pacote descarregável
 
 O skill e as referências numa pasta pronta para o projeto.
 
-**Descarregar o ZIP →**](https://circus-pay.com/docs/pt/circuspay-integration.zip)
+**Descarregar o ZIP →**](https://pay-strax.com/docs/pt/paystrax-integration.zip)
 
 ## Usar o skill
 
 - Descarregue e extraia o ZIP.
-- Adicione a pasta `circuspay-integration` à localização de skills reconhecida pela ferramenta. Também pode anexar SKILL.md e as referências ao assistente.
+- Adicione a pasta `paystrax-integration` à localização de skills reconhecida pela ferramenta. Também pode anexar SKILL.md e as referências ao assistente.
 - Peça a integração pretendida e indique linguagem, moeda e métodos de pagamento.
 - Configure a chave no ambiente do servidor. Não a cole na conversa.
 
@@ -1386,8 +1386,8 @@ A descoberta automática de skills depende do assistente. O pacote contém fiche
 
 Prompt para adaptar
 ```
-Lê o skill circuspay-integration e as referências relevantes.
-Integra um checkout CircusPay no meu backend Node.js existente.
+Lê o skill paystrax-integration e as referências relevantes.
+Integra um checkout PayStrax no meu backend Node.js existente.
 Usa o modo de teste, uma encomenda de 150 PLN e apenas BLIK.
 Lê a chave de CIRCUSPAY_SECRET_KEY no servidor.
 Adiciona verificação de webhooks e confirmação idempotente.
@@ -1396,4 +1396,4 @@ Preserva as integrações existentes. Não cries pagamentos reais.
 
 ## Referências específicas
 
-Cada guia está disponível em Markdown: [criação de checkout](https://circus-pay.com/docs/pt/markdown/create-payment.md), [métodos de pagamento](https://circus-pay.com/docs/pt/markdown/payment-methods.md), [temas](https://circus-pay.com/docs/pt/markdown/themes.md), [webhooks](https://circus-pay.com/docs/pt/markdown/webhooks.md), [transações](https://circus-pay.com/docs/pt/markdown/transactions.md) e [modo de teste](https://circus-pay.com/docs/pt/markdown/testing.md).
+Cada guia está disponível em Markdown: [criação de checkout](https://pay-strax.com/docs/pt/markdown/create-payment.md), [métodos de pagamento](https://pay-strax.com/docs/pt/markdown/payment-methods.md), [temas](https://pay-strax.com/docs/pt/markdown/themes.md), [webhooks](https://pay-strax.com/docs/pt/markdown/webhooks.md), [transações](https://pay-strax.com/docs/pt/markdown/transactions.md) e [modo de teste](https://pay-strax.com/docs/pt/markdown/testing.md).

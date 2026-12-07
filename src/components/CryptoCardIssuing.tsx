@@ -15,7 +15,7 @@ export function CryptoCardIssuing() {
             <br />A new way to pay.
           </h2>
           <p className="lead">
-            Meet the next chapter of Paystrax: crypto-funded payment cards,
+            Meet the next chapter of PayStrax: crypto-funded payment cards,
             designed to connect your digital assets with everyday spending.
           </p>
           <div className="issuing-benefits">
@@ -37,7 +37,7 @@ export function CryptoCardIssuing() {
             width={1536}
             height={1024}
             loading="lazy"
-            alt="Concept Paystrax crypto payment card connected to a digital wallet with Bitcoin and Ethereum"
+            alt="Concept PayStrax crypto payment card connected to a digital wallet with Bitcoin and Ethereum"
           />
           <figcaption>Concept illustration · Coming soon</figcaption>
         </figure>

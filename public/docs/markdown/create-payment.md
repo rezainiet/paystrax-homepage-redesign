@@ -6,7 +6,7 @@ POST`/checkout/create.php`
 
 Terminal
 ```
-curl "https://circus-pay.com/api/checkout/create.php" \
+curl "https://pay-strax.com/api/checkout/create.php" \
   -H "Authorization: Bearer $CIRCUSPAY_SECRET_KEY" \
   -H "Content-Type: application/json" \
   --data '{
@@ -21,7 +21,7 @@ curl "https://circus-pay.com/api/checkout/create.php" \
 
 JavaScript
 ```
-const response = await fetch("https://circus-pay.com/api/checkout/create.php", {
+const response = await fetch("https://pay-strax.com/api/checkout/create.php", {
   method: "POST",
   headers: {
     Authorization: `Bearer ${process.env.CIRCUSPAY_SECRET_KEY}`,
@@ -46,7 +46,7 @@ console.log(result);
 PHP
 ```
 <?php
-$ch = curl_init("https://circus-pay.com/api/checkout/create.php");
+$ch = curl_init("https://pay-strax.com/api/checkout/create.php");
 curl_setopt_array($ch, [
   CURLOPT_RETURNTRANSFER => true,
   CURLOPT_TIMEOUT => 20,
@@ -79,7 +79,7 @@ Python
 import os, requests
 
 response = requests.post(
-    "https://circus-pay.com/api/checkout/create.php",
+    "https://pay-strax.com/api/checkout/create.php",
     headers={"Authorization": "Bearer " + os.environ["CIRCUSPAY_SECRET_KEY"]},
     json={'amount': 2499, 'currency': 'EUR', 'productName': 'Ma commande', 'orderId': 'ORDER-DEMO-001', 'successUrl': 'https://example.com/payment/return', 'cancelUrl': 'https://example.com/payment/cancel'},
     timeout=20,
